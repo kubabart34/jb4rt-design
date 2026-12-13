@@ -1,12 +1,34 @@
 {
   "name": "jb4rt-design",
-  "version": "0.0.0",
-  "private": true,
+  "version": "0.1.0",
   "description": "jb4rt design system: tokens, CSS components and React components",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kubabart34/jb4rt-design.git"
+  },
   "type": "module",
   "engines": {
     "node": ">=24"
   },
+  "exports": {
+    "./css": "./dist/jb4rt.css",
+    "./tokens.css": "./dist/tokens.css",
+    "./tokens.json": "./dist/tokens.json",
+    "./react": {
+      "types": "./dist/react/index.d.ts",
+      "import": "./dist/react/index.js"
+    },
+    "./fonts/*": "./fonts/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "fonts"
+  ],
+  "sideEffects": [
+    "*.css"
+  ],
   "scripts": {
     "build:tokens": "node scripts/build-tokens.mjs",
     "build:fonts": "node scripts/copy-fonts.mjs",
@@ -17,7 +39,20 @@
     "build:react": "node -e \"require('fs').rmSync('dist/react',{recursive:true,force:true})\" && tsup && tsc -p tsconfig.build.json",
     "typecheck": "tsc --noEmit",
     "build:preview": "node scripts/build-preview.mjs",
-    "preview": "node scripts/serve-preview.mjs"
+    "preview": "node scripts/serve-preview.mjs",
+    "smoke:next": "node scripts/smoke-next.mjs"
+  },
+  "peerDependencies": {
+    "react": "^18 || ^19",
+    "lucide-react": ">=0.400"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "lucide-react": {
+      "optional": true
+    }
   },
   "devDependencies": {
     "@fontsource-variable/space-grotesk": "^5.3.1",

@@ -7,7 +7,8 @@ import { ProductCard } from "./ProductCard.js";
 import { Fab } from "./Fab.js";
 import { PageTitle } from "./PageTitle.js";
 import { Nav } from "./Nav.js";
-import { ThemeToggle, themeInitScript } from "./ThemeToggle.js";
+import { ThemeToggle } from "./ThemeToggle.js";
+import { themeInitScript } from "./themeScript.js";
 export {
   Button,
   Chip,

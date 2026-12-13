@@ -4,9 +4,6 @@ import { Moon, Sun } from "lucide-react";
 import { useEffect, useState } from "react";
 import { cx } from "./cx.js";
 import { IconButton } from "./IconButton.js";
-function themeInitScript(storageKey = "jb-theme") {
-  return `try{var t=localStorage.getItem(${JSON.stringify(storageKey)});if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}`;
-}
 function currentTheme() {
   const attr = document.documentElement.getAttribute("data-theme");
   if (attr === "light" || attr === "dark") return attr;
@@ -38,6 +35,5 @@ function ThemeToggle({ storageKey = "jb-theme", label = "Zmie\u0144 motyw", glas
   );
 }
 export {
-  ThemeToggle,
-  themeInitScript
+  ThemeToggle
 };

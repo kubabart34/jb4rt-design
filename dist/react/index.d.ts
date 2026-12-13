@@ -7,4 +7,5 @@ export { ProductCard, type ProductCardProps } from "./ProductCard.js";
 export { Fab, type FabProps } from "./Fab.js";
 export { PageTitle, type PageTitleProps } from "./PageTitle.js";
 export { Nav, type NavProps } from "./Nav.js";
-export { ThemeToggle, themeInitScript, type ThemeToggleProps } from "./ThemeToggle.js";
+export { ThemeToggle, type ThemeToggleProps } from "./ThemeToggle.js";
+export { themeInitScript } from "./themeScript.js";

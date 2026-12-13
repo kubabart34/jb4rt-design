@@ -1,6 +1,80 @@
 # jb4rt-design
 
-Wspólny system designu projektów jb4rt: tokeny, style CSS i komponenty React.
+Wspólny system designu projektów jb4rt (strona główna, CMP checker, Toolbox): tokeny, style CSS i komponenty React. Wygląd pochodzi ze stron Toolbox i Blog w Figmie; kolory są dostosowane do WCAG 2.2 AA.
+
+## Instalacja
+
+Paczka nie jest w npm; instaluje się konkretną wersję prosto z GitHuba:
+
+```sh
+npm i github:kubabart34/jb4rt-design#v0.1.0
+```
+
+Nowa wersja = nowy tag. Projekt przechodzi na nią świadomie, zmieniając tag w `package.json`.
+
+## Next.js
+
+```tsx
+// app/layout.tsx
+import "jb4rt-design/css";
+import { themeInitScript } from "jb4rt-design/react";
+
+export default function Layout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="pl" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript() }} />
+      </head>
+      <body>{children}</body>
+    </html>
+  );
+}
+```
+
+```tsx
+import Link from "next/link";
+import { Download } from "lucide-react";
+import { Button, InputGroup, PageTitle, ProductCard, ThemeToggle } from "jb4rt-design/react";
+
+<PageTitle>Pobierz wideo</PageTitle>
+<InputGroup aria-label="Link do filmu" placeholder="Wklej link do filmu..." action={<Button icon={Download}>Pobierz</Button>} />
+<ProductCard index={1} title="MacBook Air M5" meta={["Apple", "Tech"]} href="/p/1" linkAs={Link} />
+<Button asChild variant="primary"><Link href="/">Start</Link></Button>
+```
+
+Wymaga `react` 18 lub 19 i `lucide-react` (ikony). Wszystkie komponenty poza `ThemeToggle` działają jako Server Components.
+
+Komponenty: `Nav`, `Button`, `IconButton`, `InputGroup`, `Chip`, `ChipGroup`, `ProductCard`, `Fab`, `PageTitle`, `ThemeToggle`, oraz `cx` i `themeInitScript`.
+
+## Czysty HTML (np. aplikacja Toolbox)
+
+Skopiuj `dist/jb4rt.css` i katalog `fonts/` obok siebie (`dist/` i `fonts/` w tym samym folderze nadrzędnym) i używaj klas:
+
+```html
+<link rel="stylesheet" href="dist/jb4rt.css">
+<button class="jb-button jb-button--primary" type="button">Pobierz</button>
+<button class="jb-chip" type="button" aria-pressed="true">Najlepsza</button>
+```
+
+Wszystkie klasy i warianty są na stronie podglądu.
+
+## Motyw
+
+Domyślnie ciemny. `data-theme="light"` lub `"dark"` na `<html>` wymusza motyw; bez atrybutu strona idzie za ustawieniem systemu. Same zmienne: `jb4rt-design/tokens.css`, wartości w JS: `jb4rt-design/tokens.json`.
+
+## Praca nad paczką
+
+```sh
+npm ci
+npm run build        # tokeny, fonty, CSS, React, podgląd
+npm test             # tokeny, kontrast WCAG, CSS, komponenty React
+npm run lint:css
+npm run typecheck
+npm run smoke:next   # instalacja paczki w świeżym projekcie Next.js 16 i next build
+npm run preview      # http://127.0.0.1:5180/preview/
+```
+
+Tokeny edytuje się w `tokens/*.json` (format W3C Design Tokens), style w `src/css/`, komponenty w `src/react/`. `dist/` jest commitowany, bo instalacja z GitHuba go nie buduje; CI sprawdza, że jest aktualny.
 
 ## Zmiany względem Figmy (WCAG 2.2 AA)
 
