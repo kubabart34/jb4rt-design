@@ -1,0 +1,14 @@
+{
+  "extends": ["stylelint-config-standard"],
+  "rules": {
+    "selector-class-pattern": "^jb-[a-z0-9-]+(__[a-z0-9-]+)?(--[a-z0-9-]+)?$",
+    "custom-property-pattern": null,
+    "declaration-block-no-redundant-longhand-properties": null
+  },
+  "overrides": [
+    {
+      "files": ["src/css/components/**/*.css"],
+      "rules": { "color-no-hex": true, "color-named": "never", "function-disallowed-list": ["rgb", "rgba", "hsl", "hsla"] }
+    }
+  ]
+}
