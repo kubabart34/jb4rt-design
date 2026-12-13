@@ -1,0 +1,33 @@
+/* Round icon button (Figma: 40px, 20px icon). */
+.jb-icon-button {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--jb-radius-pill);
+  background: transparent;
+  color: var(--jb-color-text);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background var(--jb-duration) var(--jb-ease),
+    border-color var(--jb-duration) var(--jb-ease);
+}
+
+.jb-icon-button svg {
+  width: 20px;
+  height: 20px;
+}
+
+.jb-icon-button:hover,
+.jb-icon-button[aria-current="page"] {
+  background: var(--jb-color-surface-2);
+}
+
+.jb-icon-button--glass {
+  border-color: var(--jb-color-glass-border);
+  background: var(--jb-color-glass-fill);
+}

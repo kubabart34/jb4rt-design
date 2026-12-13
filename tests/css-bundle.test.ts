@@ -32,3 +32,29 @@ describe("dist/jb4rt.css", () => {
     expect(bundle()).toContain("@media (prefers-reduced-motion: reduce)");
   });
 });
+
+describe("CSS components", () => {
+  const classes = [
+    ".jb-nav", ".jb-nav__brand", ".jb-nav__links", ".jb-nav__actions",
+    ".jb-button", ".jb-button--primary", ".jb-button--secondary", ".jb-button--ghost", ".jb-button--sm",
+    ".jb-icon-button", ".jb-icon-button--glass",
+    ".jb-input-group", ".jb-input-group__icon", ".jb-input-group__input", ".jb-input-group__action", ".jb-input-group__kbd",
+    ".jb-chip", ".jb-chip__count", ".jb-chip-group",
+    ".jb-product-card", ".jb-product-card__media", ".jb-product-card__index", ".jb-product-card__link",
+    ".jb-product-card__meta", ".jb-product-card__title",
+    ".jb-fab", ".jb-fab__badge",
+    ".jb-page-title", ".jb-page-title__accent",
+  ];
+
+  it.each(classes)("ships %s", (cls) => {
+    expect(bundle()).toMatch(new RegExp(`\\${cls}[\\s,:{.\\[]`));
+  });
+
+  it("styles the selected chip through aria-pressed", () => {
+    expect(bundle()).toContain('.jb-chip[aria-pressed="true"]');
+  });
+
+  it("has an opaque fallback where backdrop-filter is unsupported", () => {
+    expect(bundle()).toContain("@supports not (backdrop-filter");
+  });
+});

@@ -1,0 +1,62 @@
+/* Field with an inline action (Figma: Toolbox link field + "Pobierz", Blog search with "/"). */
+.jb-input-group {
+  display: flex;
+  align-items: center;
+  gap: var(--jb-space-3);
+  min-height: 60px;
+  padding: var(--jb-space-2) var(--jb-space-2) var(--jb-space-2) var(--jb-space-6);
+  border: 1px solid var(--jb-color-border-strong);
+  border-radius: var(--jb-radius-pill);
+  background: var(--jb-color-surface);
+  transition: border-color var(--jb-duration) var(--jb-ease);
+}
+
+.jb-input-group:focus-within {
+  border-color: var(--jb-color-focus);
+  outline: 1px solid var(--jb-color-focus);
+}
+
+.jb-input-group__icon {
+  display: grid;
+  flex: none;
+  color: var(--jb-color-text-subtle);
+}
+
+.jb-input-group__icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.jb-input-group__input {
+  flex: 1;
+  min-width: 0;
+  min-height: 40px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: var(--jb-text-md);
+}
+
+.jb-input-group__input:focus,
+.jb-input-group__input:focus-visible {
+  outline: none;
+}
+
+.jb-input-group__kbd {
+  display: inline-grid;
+  place-items: center;
+  min-width: 24px;
+  height: 24px;
+  margin-right: var(--jb-space-2);
+  padding: 0 var(--jb-space-1);
+  border: 1px solid var(--jb-color-border-strong);
+  border-radius: var(--jb-space-1);
+  color: var(--jb-color-text-muted);
+  font-family: var(--jb-font-mono);
+  font-size: var(--jb-text-xs);
+}
+
+.jb-input-group__action {
+  display: flex;
+  flex: none;
+}

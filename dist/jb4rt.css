@@ -246,3 +246,430 @@ a {
     scroll-behavior: auto !important;
   }
 }
+
+/* src/css/components/button.css */
+/* Buttons. Primary = accent; secondary = glass (Figma: Toolbox "Pobierz"); ghost = text only. */
+.jb-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--jb-space-2);
+  min-height: 40px;
+  padding: 0 var(--jb-space-5);
+  border: 1px solid var(--jb-color-glass-border);
+  border-radius: var(--jb-radius-pill);
+  background: var(--jb-color-surface-2);
+  color: var(--jb-color-text);
+  font-size: var(--jb-text-sm);
+  font-weight: var(--jb-weight-semibold);
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background var(--jb-duration) var(--jb-ease),
+    border-color var(--jb-duration) var(--jb-ease),
+    color var(--jb-duration) var(--jb-ease);
+}
+
+.jb-button svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+
+.jb-button:hover {
+  border-color: var(--jb-color-border-strong);
+}
+
+.jb-button:disabled,
+.jb-button[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.jb-button--primary {
+  border-color: transparent;
+  background: var(--jb-color-accent);
+  color: var(--jb-color-on-accent);
+}
+
+.jb-button--primary:hover {
+  border-color: transparent;
+  background: var(--jb-color-accent-hover);
+}
+
+.jb-button--secondary {
+  background: var(--jb-color-surface-2);
+}
+
+.jb-button--ghost {
+  border-color: transparent;
+  background: transparent;
+  color: var(--jb-color-text-muted);
+}
+
+.jb-button--ghost:hover {
+  border-color: transparent;
+  background: var(--jb-color-surface-2);
+  color: var(--jb-color-text);
+}
+
+.jb-button--sm {
+  min-height: 32px;
+  padding: 0 var(--jb-space-4);
+  font-size: var(--jb-text-xs);
+}
+
+/* src/css/components/chip.css */
+/* Filter / option chips (Figma: Toolbox quality, Blog categories with count). */
+.jb-chip-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--jb-space-2);
+}
+
+.jb-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--jb-space-2);
+  min-height: 32px;
+  max-width: 100%;
+  padding: 0 var(--jb-space-4);
+  border: 1px solid var(--jb-color-glass-border);
+  border-radius: var(--jb-radius-pill);
+  background: var(--jb-color-surface);
+  color: var(--jb-color-text);
+  font-size: var(--jb-text-sm);
+  font-weight: var(--jb-weight-medium);
+  line-height: 1.2;
+  cursor: pointer;
+  transition:
+    background var(--jb-duration) var(--jb-ease),
+    border-color var(--jb-duration) var(--jb-ease);
+}
+
+.jb-chip:hover {
+  border-color: var(--jb-color-border-strong);
+}
+
+.jb-chip[aria-pressed="true"] {
+  border-color: transparent;
+  background: var(--jb-color-accent);
+  color: var(--jb-color-on-accent);
+}
+
+.jb-chip__count {
+  color: var(--jb-color-text-subtle);
+  font-size: var(--jb-text-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.jb-chip[aria-pressed="true"] .jb-chip__count {
+  color: inherit;
+}
+
+/* src/css/components/fab.css */
+/* Floating action button with a badge (Figma: Toolbox queue, 60px). */
+.jb-fab {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  padding: 0;
+  border: 1px solid var(--jb-color-glass-border);
+  border-radius: var(--jb-radius-lg);
+  background: var(--jb-color-surface);
+  color: var(--jb-color-text);
+  box-shadow: var(--jb-shadow-md);
+  cursor: pointer;
+}
+
+.jb-fab svg {
+  width: 24px;
+  height: 24px;
+}
+
+.jb-fab__badge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  display: grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 var(--jb-space-1);
+  border-radius: var(--jb-radius-pill);
+  background: var(--jb-color-accent);
+  color: var(--jb-color-on-accent);
+  font-size: var(--jb-text-xs);
+  font-weight: var(--jb-weight-bold);
+  font-variant-numeric: tabular-nums;
+}
+
+/* src/css/components/icon-button.css */
+/* Round icon button (Figma: 40px, 20px icon). */
+.jb-icon-button {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--jb-radius-pill);
+  background: transparent;
+  color: var(--jb-color-text);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background var(--jb-duration) var(--jb-ease),
+    border-color var(--jb-duration) var(--jb-ease);
+}
+
+.jb-icon-button svg {
+  width: 20px;
+  height: 20px;
+}
+
+.jb-icon-button:hover,
+.jb-icon-button[aria-current="page"] {
+  background: var(--jb-color-surface-2);
+}
+
+.jb-icon-button--glass {
+  border-color: var(--jb-color-glass-border);
+  background: var(--jb-color-glass-fill);
+}
+
+/* src/css/components/input-group.css */
+/* Field with an inline action (Figma: Toolbox link field + "Pobierz", Blog search with "/"). */
+.jb-input-group {
+  display: flex;
+  align-items: center;
+  gap: var(--jb-space-3);
+  min-height: 60px;
+  padding: var(--jb-space-2) var(--jb-space-2) var(--jb-space-2) var(--jb-space-6);
+  border: 1px solid var(--jb-color-border-strong);
+  border-radius: var(--jb-radius-pill);
+  background: var(--jb-color-surface);
+  transition: border-color var(--jb-duration) var(--jb-ease);
+}
+
+.jb-input-group:focus-within {
+  border-color: var(--jb-color-focus);
+  outline: 1px solid var(--jb-color-focus);
+}
+
+.jb-input-group__icon {
+  display: grid;
+  flex: none;
+  color: var(--jb-color-text-subtle);
+}
+
+.jb-input-group__icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.jb-input-group__input {
+  flex: 1;
+  min-width: 0;
+  min-height: 40px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: var(--jb-text-md);
+}
+
+.jb-input-group__input:focus,
+.jb-input-group__input:focus-visible {
+  outline: none;
+}
+
+.jb-input-group__kbd {
+  display: inline-grid;
+  place-items: center;
+  min-width: 24px;
+  height: 24px;
+  margin-right: var(--jb-space-2);
+  padding: 0 var(--jb-space-1);
+  border: 1px solid var(--jb-color-border-strong);
+  border-radius: var(--jb-space-1);
+  color: var(--jb-color-text-muted);
+  font-family: var(--jb-font-mono);
+  font-size: var(--jb-text-xs);
+}
+
+.jb-input-group__action {
+  display: flex;
+  flex: none;
+}
+
+/* src/css/components/nav.css */
+/* Glass navigation bar (Figma: Toolbox top bar, 60px, pill). */
+.jb-nav {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--jb-space-4);
+  min-height: 60px;
+  padding: var(--jb-space-2) var(--jb-space-2) var(--jb-space-2) var(--jb-space-5);
+  border: 1px solid var(--jb-color-glass-border);
+  border-radius: var(--jb-radius-xl);
+  background: var(--jb-color-glass-fill);
+  backdrop-filter: blur(var(--jb-blur-glass)) saturate(1.4);
+}
+
+.jb-nav__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--jb-space-2);
+  flex: none;
+  color: var(--jb-color-text);
+  font-size: var(--jb-text-lg);
+  font-weight: var(--jb-weight-bold);
+  letter-spacing: var(--jb-tracking-tight);
+  text-decoration: none;
+}
+
+.jb-nav__links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--jb-space-1);
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.jb-nav__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--jb-space-1);
+  flex: none;
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+  .jb-nav {
+    background: var(--jb-color-surface);
+  }
+}
+
+/* src/css/components/page-title.css */
+/* Page title (Figma: Toolbox "Pobierz wideo", Blog hero with accented word). */
+.jb-page-title {
+  font-size: clamp(var(--jb-text-2xl), 6vw, var(--jb-text-3xl));
+  font-weight: var(--jb-weight-medium);
+  line-height: var(--jb-leading-tight);
+  letter-spacing: var(--jb-tracking-tight);
+  overflow-wrap: anywhere;
+}
+
+.jb-page-title--display {
+  font-size: clamp(var(--jb-text-2xl), 7vw, var(--jb-text-4xl));
+}
+
+/* Large text: accent needs 3:1 here, which #146EF5 meets on every surface. */
+.jb-page-title__accent {
+  color: var(--jb-color-accent);
+}
+
+/* src/css/components/product-card.css */
+/* Product card (Figma: Blog list). */
+.jb-product-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--jb-space-3);
+  min-width: 0;
+  padding: var(--jb-space-2) var(--jb-space-2) var(--jb-space-4);
+  border-radius: var(--jb-radius-lg);
+  background: var(--jb-color-surface);
+  color: var(--jb-color-text);
+  transition: box-shadow var(--jb-duration) var(--jb-ease);
+}
+
+.jb-product-card:hover,
+.jb-product-card:focus-within {
+  box-shadow: var(--jb-shadow-md);
+}
+
+.jb-product-card__media {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: var(--jb-radius-md);
+  background: var(--jb-color-surface-2);
+  color: var(--jb-color-text-subtle);
+}
+
+.jb-product-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.jb-product-card__index {
+  position: absolute;
+  top: var(--jb-space-3);
+  left: var(--jb-space-3);
+  color: var(--jb-color-text-muted);
+}
+
+/* Decorative arrow; the title link makes the whole card clickable. */
+.jb-product-card__link {
+  position: absolute;
+  top: var(--jb-space-2);
+  right: var(--jb-space-2);
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--jb-radius-pill);
+  background: var(--jb-color-surface);
+  color: var(--jb-color-text);
+}
+
+.jb-product-card__link svg {
+  width: 16px;
+  height: 16px;
+}
+
+.jb-product-card__meta {
+  padding: 0 var(--jb-space-2);
+  color: var(--jb-color-text-muted);
+}
+
+.jb-product-card__title {
+  padding: 0 var(--jb-space-2);
+  font-size: var(--jb-text-md);
+  font-weight: var(--jb-weight-semibold);
+  letter-spacing: var(--jb-tracking-normal);
+}
+
+.jb-product-card__title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.jb-product-card__title a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.jb-product-card__title a:focus-visible {
+  outline: none;
+}
+
+.jb-product-card:has(.jb-product-card__title a:focus-visible) {
+  outline: 2px solid var(--jb-color-focus);
+  outline-offset: 2px;
+}

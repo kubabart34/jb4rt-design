@@ -1,0 +1,94 @@
+/* Product card (Figma: Blog list). */
+.jb-product-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--jb-space-3);
+  min-width: 0;
+  padding: var(--jb-space-2) var(--jb-space-2) var(--jb-space-4);
+  border-radius: var(--jb-radius-lg);
+  background: var(--jb-color-surface);
+  color: var(--jb-color-text);
+  transition: box-shadow var(--jb-duration) var(--jb-ease);
+}
+
+.jb-product-card:hover,
+.jb-product-card:focus-within {
+  box-shadow: var(--jb-shadow-md);
+}
+
+.jb-product-card__media {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: var(--jb-radius-md);
+  background: var(--jb-color-surface-2);
+  color: var(--jb-color-text-subtle);
+}
+
+.jb-product-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.jb-product-card__index {
+  position: absolute;
+  top: var(--jb-space-3);
+  left: var(--jb-space-3);
+  color: var(--jb-color-text-muted);
+}
+
+/* Decorative arrow; the title link makes the whole card clickable. */
+.jb-product-card__link {
+  position: absolute;
+  top: var(--jb-space-2);
+  right: var(--jb-space-2);
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--jb-radius-pill);
+  background: var(--jb-color-surface);
+  color: var(--jb-color-text);
+}
+
+.jb-product-card__link svg {
+  width: 16px;
+  height: 16px;
+}
+
+.jb-product-card__meta {
+  padding: 0 var(--jb-space-2);
+  color: var(--jb-color-text-muted);
+}
+
+.jb-product-card__title {
+  padding: 0 var(--jb-space-2);
+  font-size: var(--jb-text-md);
+  font-weight: var(--jb-weight-semibold);
+  letter-spacing: var(--jb-tracking-normal);
+}
+
+.jb-product-card__title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.jb-product-card__title a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.jb-product-card__title a:focus-visible {
+  outline: none;
+}
+
+.jb-product-card:has(.jb-product-card__title a:focus-visible) {
+  outline: 2px solid var(--jb-color-focus);
+  outline-offset: 2px;
+}

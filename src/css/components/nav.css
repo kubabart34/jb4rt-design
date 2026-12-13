@@ -1,0 +1,49 @@
+/* Glass navigation bar (Figma: Toolbox top bar, 60px, pill). */
+.jb-nav {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--jb-space-4);
+  min-height: 60px;
+  padding: var(--jb-space-2) var(--jb-space-2) var(--jb-space-2) var(--jb-space-5);
+  border: 1px solid var(--jb-color-glass-border);
+  border-radius: var(--jb-radius-xl);
+  background: var(--jb-color-glass-fill);
+  backdrop-filter: blur(var(--jb-blur-glass)) saturate(1.4);
+}
+
+.jb-nav__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--jb-space-2);
+  flex: none;
+  color: var(--jb-color-text);
+  font-size: var(--jb-text-lg);
+  font-weight: var(--jb-weight-bold);
+  letter-spacing: var(--jb-tracking-tight);
+  text-decoration: none;
+}
+
+.jb-nav__links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--jb-space-1);
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.jb-nav__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--jb-space-1);
+  flex: none;
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+  .jb-nav {
+    background: var(--jb-color-surface);
+  }
+}

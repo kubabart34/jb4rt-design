@@ -1,0 +1,17 @@
+/* Page title (Figma: Toolbox "Pobierz wideo", Blog hero with accented word). */
+.jb-page-title {
+  font-size: clamp(var(--jb-text-2xl), 6vw, var(--jb-text-3xl));
+  font-weight: var(--jb-weight-medium);
+  line-height: var(--jb-leading-tight);
+  letter-spacing: var(--jb-tracking-tight);
+  overflow-wrap: anywhere;
+}
+
+.jb-page-title--display {
+  font-size: clamp(var(--jb-text-2xl), 7vw, var(--jb-text-4xl));
+}
+
+/* Large text: accent needs 3:1 here, which #146EF5 meets on every surface. */
+.jb-page-title__accent {
+  color: var(--jb-color-accent);
+}

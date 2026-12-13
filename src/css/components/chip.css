@@ -1,0 +1,47 @@
+/* Filter / option chips (Figma: Toolbox quality, Blog categories with count). */
+.jb-chip-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--jb-space-2);
+}
+
+.jb-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--jb-space-2);
+  min-height: 32px;
+  max-width: 100%;
+  padding: 0 var(--jb-space-4);
+  border: 1px solid var(--jb-color-glass-border);
+  border-radius: var(--jb-radius-pill);
+  background: var(--jb-color-surface);
+  color: var(--jb-color-text);
+  font-size: var(--jb-text-sm);
+  font-weight: var(--jb-weight-medium);
+  line-height: 1.2;
+  cursor: pointer;
+  transition:
+    background var(--jb-duration) var(--jb-ease),
+    border-color var(--jb-duration) var(--jb-ease);
+}
+
+.jb-chip:hover {
+  border-color: var(--jb-color-border-strong);
+}
+
+.jb-chip[aria-pressed="true"] {
+  border-color: transparent;
+  background: var(--jb-color-accent);
+  color: var(--jb-color-on-accent);
+}
+
+.jb-chip__count {
+  color: var(--jb-color-text-subtle);
+  font-size: var(--jb-text-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.jb-chip[aria-pressed="true"] .jb-chip__count {
+  color: inherit;
+}

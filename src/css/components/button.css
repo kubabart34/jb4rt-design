@@ -1,0 +1,72 @@
+/* Buttons. Primary = accent; secondary = glass (Figma: Toolbox "Pobierz"); ghost = text only. */
+.jb-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--jb-space-2);
+  min-height: 40px;
+  padding: 0 var(--jb-space-5);
+  border: 1px solid var(--jb-color-glass-border);
+  border-radius: var(--jb-radius-pill);
+  background: var(--jb-color-surface-2);
+  color: var(--jb-color-text);
+  font-size: var(--jb-text-sm);
+  font-weight: var(--jb-weight-semibold);
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background var(--jb-duration) var(--jb-ease),
+    border-color var(--jb-duration) var(--jb-ease),
+    color var(--jb-duration) var(--jb-ease);
+}
+
+.jb-button svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+
+.jb-button:hover {
+  border-color: var(--jb-color-border-strong);
+}
+
+.jb-button:disabled,
+.jb-button[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.jb-button--primary {
+  border-color: transparent;
+  background: var(--jb-color-accent);
+  color: var(--jb-color-on-accent);
+}
+
+.jb-button--primary:hover {
+  border-color: transparent;
+  background: var(--jb-color-accent-hover);
+}
+
+.jb-button--secondary {
+  background: var(--jb-color-surface-2);
+}
+
+.jb-button--ghost {
+  border-color: transparent;
+  background: transparent;
+  color: var(--jb-color-text-muted);
+}
+
+.jb-button--ghost:hover {
+  border-color: transparent;
+  background: var(--jb-color-surface-2);
+  color: var(--jb-color-text);
+}
+
+.jb-button--sm {
+  min-height: 32px;
+  padding: 0 var(--jb-space-4);
+  font-size: var(--jb-text-xs);
+}
