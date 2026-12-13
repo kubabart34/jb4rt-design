@@ -13,7 +13,7 @@
   min-height: 32px;
   max-width: 100%;
   padding: 0 var(--jb-space-4);
-  border: 1px solid var(--jb-color-glass-border);
+  border: 1px solid var(--jb-color-border);
   border-radius: var(--jb-radius-pill);
   background: var(--jb-color-surface);
   color: var(--jb-color-text);

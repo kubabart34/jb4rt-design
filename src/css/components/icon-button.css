@@ -28,6 +28,6 @@
 }
 
 .jb-icon-button--glass {
-  border-color: var(--jb-color-glass-border);
+  border-color: var(--jb-color-border);
   background: var(--jb-color-glass-fill);
 }

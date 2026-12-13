@@ -1,4 +1,6 @@
-/* Glass navigation bar (Figma: Toolbox top bar, 60px, pill). */
+/* Glass navigation bar (Figma: Toolbox top bar, 60px). Attached to the top edge of
+   the page: square top, rounded bottom. Not sticky: the glass is designed to sit over
+   the page background and the logo mark only (see README, WCAG). */
 .jb-nav {
   position: relative;
   display: flex;
@@ -6,8 +8,9 @@
   gap: var(--jb-space-4);
   min-height: 60px;
   padding: var(--jb-space-2) var(--jb-space-2) var(--jb-space-2) var(--jb-space-5);
-  border: 1px solid var(--jb-color-glass-border);
-  border-radius: var(--jb-radius-pill);
+  border: 1px solid var(--jb-color-border);
+  border-top: 0;
+  border-radius: 0 0 var(--jb-radius-2xl) var(--jb-radius-2xl);
   background: var(--jb-color-glass-fill);
   backdrop-filter: blur(var(--jb-blur-glass)) saturate(1.4);
 }

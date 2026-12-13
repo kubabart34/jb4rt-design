@@ -74,3 +74,17 @@ describe("review fixes", () => {
     expect(bundle()).toMatch(/@supports selector\(:has\(\*\)\)\s*{[^@]*\.jb-product-card__title a:focus-visible/);
   });
 });
+
+describe("nav attached to the top edge (Figma)", () => {
+  it("has square top corners and rounded bottom corners", () => {
+    const body = ruleBody(bundle(), ".jb-nav");
+    expect(body).toContain("border-radius: 0 0 var(--jb-radius-2xl) var(--jb-radius-2xl)");
+    expect(body).toContain("border-top: 0");
+  });
+
+  it("uses the Figma border colour on fields, chips, buttons and the fab", () => {
+    for (const sel of [".jb-nav", ".jb-input-group", ".jb-chip", ".jb-button", ".jb-fab"]) {
+      expect(ruleBody(bundle(), sel), sel).toMatch(/border(-bottom|-inline|-left|-right)?(-color)?: [^;]*var\(--jb-color-border\)/);
+    }
+  });
+});

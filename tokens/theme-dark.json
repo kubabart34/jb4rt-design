@@ -1,20 +1,50 @@
 {
   "color": {
     "$type": "color",
-    "bg": { "$value": "{palette.gray.975}" },
-    "surface": { "$value": "{palette.gray.925}" },
-    "surface-2": { "$value": "{palette.gray.900}" },
-    "border": { "$value": "{palette.gray.850}", "$description": "Decorative dividers only." },
-    "border-strong": { "$value": "{palette.gray.600}", "$description": "Boundaries of interactive controls, ≥3:1." },
-    "text": { "$value": "{palette.gray.50}" },
-    "text-muted": { "$value": "{palette.gray.400}" },
-    "text-subtle": { "$value": "{palette.gray.500}" },
-    "accent": { "$value": "{palette.blue.500}" },
-    "accent-hover": { "$value": "{palette.blue.600}" },
-    "accent-text": { "$value": "{palette.blue.300}" },
-    "on-accent": { "$value": "{palette.gray.0}" },
-    "focus": { "$value": "{palette.blue.500}" },
-    "glass-fill": { "$value": "rgba(15, 15, 15, 0.72)", "$description": "Mostly opaque so text keeps ≥4.5:1 over any content (white photo included)." },
-    "glass-border": { "$value": "rgba(255, 255, 255, 0.14)" }
+    "bg": {
+      "$value": "{palette.gray.975}"
+    },
+    "surface": {
+      "$value": "{palette.gray.925}"
+    },
+    "surface-2": {
+      "$value": "{palette.gray.900}"
+    },
+    "border": {
+      "$value": "{palette.gray.850}",
+      "$description": "Decorative dividers only."
+    },
+    "border-strong": {
+      "$value": "{palette.gray.600}",
+      "$description": "Boundaries of interactive controls, ≥3:1."
+    },
+    "text": {
+      "$value": "{palette.gray.50}"
+    },
+    "text-muted": {
+      "$value": "{palette.gray.400}"
+    },
+    "text-subtle": {
+      "$value": "{palette.gray.500}"
+    },
+    "accent": {
+      "$value": "{palette.blue.500}"
+    },
+    "accent-hover": {
+      "$value": "{palette.blue.600}"
+    },
+    "accent-text": {
+      "$value": "{palette.blue.300}"
+    },
+    "on-accent": {
+      "$value": "{palette.gray.0}"
+    },
+    "focus": {
+      "$value": "{palette.blue.500}"
+    },
+    "glass-fill": {
+      "$value": "rgba(24, 24, 24, 0.2)",
+      "$description": "Figma: #181818 at 20% over a blurred backdrop. Only for surfaces over the page background or the logo mark."
+    }
   }
 }

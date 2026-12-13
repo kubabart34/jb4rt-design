@@ -8,6 +8,7 @@
   --jb-radius-md: 12px;
   --jb-radius-lg: 16px;
   --jb-radius-xl: 20px;
+  --jb-radius-2xl: 30px;
   --jb-radius-pill: 999px;
   --jb-space-1: 4px;
   --jb-space-2: 8px;
@@ -59,8 +60,7 @@
   --jb-color-accent-text: #4d8ef7;
   --jb-color-on-accent: #ffffff;
   --jb-color-focus: #146ef5;
-  --jb-color-glass-fill: rgba(15, 15, 15, 0.72);
-  --jb-color-glass-border: rgba(255, 255, 255, 0.14);
+  --jb-color-glass-fill: rgba(24, 24, 24, 0.2);
 }
 
 [data-theme="light"] {
@@ -79,7 +79,6 @@
   --jb-color-on-accent: #ffffff;
   --jb-color-focus: #146ef5;
   --jb-color-glass-fill: rgba(255, 255, 255, 0.72);
-  --jb-color-glass-border: rgba(0, 0, 0, 0.08);
 }
 
 @media (prefers-color-scheme: light) {
@@ -99,7 +98,6 @@
     --jb-color-on-accent: #ffffff;
     --jb-color-focus: #146ef5;
     --jb-color-glass-fill: rgba(255, 255, 255, 0.72);
-    --jb-color-glass-border: rgba(0, 0, 0, 0.08);
   }
 }
 
@@ -256,7 +254,7 @@ a {
   gap: var(--jb-space-2);
   min-height: 40px;
   padding: 0 var(--jb-space-5);
-  border: 1px solid var(--jb-color-glass-border);
+  border: 1px solid var(--jb-color-border);
   border-radius: var(--jb-radius-pill);
   background: var(--jb-color-surface-2);
   color: var(--jb-color-text);
@@ -337,7 +335,7 @@ a {
   min-height: 32px;
   max-width: 100%;
   padding: 0 var(--jb-space-4);
-  border: 1px solid var(--jb-color-glass-border);
+  border: 1px solid var(--jb-color-border);
   border-radius: var(--jb-radius-pill);
   background: var(--jb-color-surface);
   color: var(--jb-color-text);
@@ -381,8 +379,8 @@ a {
   width: 60px;
   height: 60px;
   padding: 0;
-  border: 1px solid var(--jb-color-glass-border);
-  border-radius: var(--jb-radius-lg);
+  border: 1px solid var(--jb-color-border);
+  border-radius: var(--jb-radius-sm);
   background: var(--jb-color-surface);
   color: var(--jb-color-text);
   box-shadow: var(--jb-shadow-md);
@@ -442,7 +440,7 @@ a {
 }
 
 .jb-icon-button--glass {
-  border-color: var(--jb-color-glass-border);
+  border-color: var(--jb-color-border);
   background: var(--jb-color-glass-fill);
 }
 
@@ -454,10 +452,14 @@ a {
   gap: var(--jb-space-3);
   min-height: 60px;
   padding: var(--jb-space-2) var(--jb-space-2) var(--jb-space-2) var(--jb-space-6);
-  border: 1px solid var(--jb-color-border-strong);
+  border: 1px solid var(--jb-color-border);
   border-radius: var(--jb-radius-pill);
   background: var(--jb-color-surface);
   transition: border-color var(--jb-duration) var(--jb-ease);
+}
+
+.jb-input-group:hover {
+  border-color: var(--jb-color-border-strong);
 }
 
 .jb-input-group:focus-within {
@@ -511,7 +513,9 @@ a {
 }
 
 /* src/css/components/nav.css */
-/* Glass navigation bar (Figma: Toolbox top bar, 60px, pill). */
+/* Glass navigation bar (Figma: Toolbox top bar, 60px). Attached to the top edge of
+   the page: square top, rounded bottom. Not sticky: the glass is designed to sit over
+   the page background and the logo mark only (see README, WCAG). */
 .jb-nav {
   position: relative;
   display: flex;
@@ -519,8 +523,9 @@ a {
   gap: var(--jb-space-4);
   min-height: 60px;
   padding: var(--jb-space-2) var(--jb-space-2) var(--jb-space-2) var(--jb-space-5);
-  border: 1px solid var(--jb-color-glass-border);
-  border-radius: var(--jb-radius-pill);
+  border: 1px solid var(--jb-color-border);
+  border-top: 0;
+  border-radius: 0 0 var(--jb-radius-2xl) var(--jb-radius-2xl);
   background: var(--jb-color-glass-fill);
   backdrop-filter: blur(var(--jb-blur-glass)) saturate(1.4);
 }

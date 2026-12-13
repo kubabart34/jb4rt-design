@@ -27,4 +27,13 @@ describe("dist/tokens.css", () => {
     expect(varValue(rootBody, "jb-tracking-normal")).toBe("-0.01em");
     expect(varValue(rootBody, "jb-duration")).toBe("180ms");
   });
+
+  it("uses the Figma field border #262626 (dark) for component borders", () => {
+    expect(varValue(ruleBody(css(), ":root"), "jb-color-border")).toBe("#262626");
+    expect(varValue(ruleBody(css(), '[data-theme="light"]'), "jb-color-border")).toBe("#e0e0e0");
+  });
+
+  it("has the 30px nav corner radius from Figma", () => {
+    expect(varValue(ruleBody(css(), ":root"), "jb-radius-2xl")).toBe("30px");
+  });
 });

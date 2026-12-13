@@ -5,10 +5,14 @@
   gap: var(--jb-space-3);
   min-height: 60px;
   padding: var(--jb-space-2) var(--jb-space-2) var(--jb-space-2) var(--jb-space-6);
-  border: 1px solid var(--jb-color-border-strong);
+  border: 1px solid var(--jb-color-border);
   border-radius: var(--jb-radius-pill);
   background: var(--jb-color-surface);
   transition: border-color var(--jb-duration) var(--jb-ease);
+}
+
+.jb-input-group:hover {
+  border-color: var(--jb-color-border-strong);
 }
 
 .jb-input-group:focus-within {

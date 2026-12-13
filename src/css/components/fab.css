@@ -6,8 +6,8 @@
   width: 60px;
   height: 60px;
   padding: 0;
-  border: 1px solid var(--jb-color-glass-border);
-  border-radius: var(--jb-radius-lg);
+  border: 1px solid var(--jb-color-border);
+  border-radius: var(--jb-radius-sm);
   background: var(--jb-color-surface);
   color: var(--jb-color-text);
   box-shadow: var(--jb-shadow-md);
