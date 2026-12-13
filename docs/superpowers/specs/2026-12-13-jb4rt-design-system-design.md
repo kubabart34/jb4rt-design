@@ -62,6 +62,16 @@ Wartości z eksportów Figmy:
 | `on-accent` | `#FFFFFF` | `#FFFFFF` |
 | `glass-fill` | biel 10%, ramka biel 20% | do ustalenia z PNG |
 
+**WCAG 2.2 AA (decyzja Jakuba: system ma być zgodny z WCAG).** Wartości z Figmy są punktem wyjścia; gdzie nie spełniają progów, bierzemy najbliższy odcień tej samej barwy, który spełnia, i wypisujemy zmianę w README. Progi, sprawdzane testem w obu motywach na `bg`, `surface` i `surface-2`:
+
+- każdy kolor tekstu (`text`, `text-muted`, `text-subtle`): ≥ 4.5:1;
+- `on-accent` na `accent` i na `accent-hover`: ≥ 4.5:1;
+- tekst w kolorze akcentu: osobny token `accent-text` na motyw, ≥ 4.5:1 (sam `#146EF5` ma na `#0F0F0F` ok. 4.2:1, więc w ciemnym motywie potrzebny jaśniejszy odcień); duże nagłówki (≥ 24 px) mogą używać `accent` przy ≥ 3:1;
+- granice elementów interaktywnych (pola, chipy, przyciski drugorzędne) i obrys focusu: `border-strong` / `focus` ≥ 3:1 (WCAG 1.4.11); `border` zostaje do ozdobnych podziałów;
+- placeholder w polach traktowany jak tekst (≥ 4.5:1).
+
+Znane rozbieżności z Figmą: `#737373` na `#F2F2F2` ≈ 4.2:1 i `#9A9A9A` na `#F2F2F2` ≈ 2.5:1 (jasny), `#737373` na `#0F0F0F` ≈ 4.0:1 (ciemny), `#E0E0E0` i `#262626` jako granice pól < 3:1. Do tego cele dotykowe ≥ 24×24 px (2.5.8), widoczny focus, obsługa `prefers-reduced-motion`, a tekst ma się nie łamać przy powiększeniu 200% i odstępach tekstu z 1.4.12.
+
 Pozostałe:
 
 - Zaokrąglenia: `sm 10`, `md 12`, `lg 16` (karty), `xl 20`, `pill 999`.

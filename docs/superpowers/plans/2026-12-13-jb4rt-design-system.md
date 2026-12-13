@@ -23,7 +23,8 @@
 - W `src/css/components/` żadnych literałów kolorów: tylko `var(--jb-…)` (wymusza stylelint).
 - Ikony: Lucide. W CSS brak ikon; w React ikona przekazywana jako komponent `LucideIcon`.
 - Komponenty bez stanu bez `"use client"`; `ThemeToggle` z `"use client"`.
-- Kontrast tekstu do tła i `on-accent` na `accent`: co najmniej 4.5:1 (WCAG AA), `text-subtle` co najmniej 3:1.
+- WCAG 2.2 AA według sekcji „WCAG” w specyfikacji: każdy tekst ≥ 4.5:1 na `bg`, `surface`, `surface-2` w obu motywach (także `text-subtle` i placeholder); `on-accent` na `accent`/`accent-hover` ≥ 4.5:1; `accent-text` ≥ 4.5:1; `border-strong` i `focus` ≥ 3:1. Gdzie wartość z Figmy nie przechodzi, najbliższy odcień tej samej barwy, który przechodzi, i wpis w README „Zmiany względem Figmy”.
+- Cele dotykowe ≥ 24×24 px, widoczny `:focus-visible`, animacje wyłączane przy `prefers-reduced-motion: reduce`.
 
 ## Review Focus
 
@@ -42,16 +43,16 @@
 - Test: `tests/tokens.test.ts`, `tests/contrast.test.ts`
 
 **Interfaces:**
-- Produces: `dist/tokens.css` ze zmiennymi `--jb-color-{bg,surface,surface-2,border,border-strong,text,text-muted,text-subtle,accent,accent-hover,on-accent,glass-fill,glass-border}`, `--jb-radius-{sm,md,lg,xl,pill}`, `--jb-space-{1..12}` (4 px × n), `--jb-font-sans`, `--jb-font-mono`, `--jb-text-{xs,sm,md,lg,xl,2xl,3xl}`, `--jb-tracking-{tight,normal}`, `--jb-shadow-{sm,md}`, `--jb-blur-glass`, `--jb-duration`, `--jb-ease`; `dist/tokens.json` (płaski obiekt nazwa → wartość, osobno `dark` i `light`).
+- Produces: `dist/tokens.css` ze zmiennymi `--jb-color-{bg,surface,surface-2,border,border-strong,text,text-muted,text-subtle,accent,accent-hover,accent-text,on-accent,focus,glass-fill,glass-border}`, `--jb-radius-{sm,md,lg,xl,pill}`, `--jb-space-{1..12}` (4 px × n), `--jb-font-sans`, `--jb-font-mono`, `--jb-text-{xs,sm,md,lg,xl,2xl,3xl}`, `--jb-tracking-{tight,normal}`, `--jb-shadow-{sm,md}`, `--jb-blur-glass`, `--jb-duration`, `--jb-ease`; `dist/tokens.json` (płaski obiekt nazwa → wartość, osobno `dark` i `light`).
 - Skrypty npm: `build:tokens`, `test`.
 
 - [ ] **Step 1: `npm init`, zależności dev (style-dictionary@4, vitest, typescript), `"type": "module"`, `"engines": {"node": ">=24"}`**
 - [ ] **Step 2: Napisz testy**
   - `tokens.test.ts`: po buildzie `dist/tokens.css` zawiera `--jb-color-accent: #146ef5` w `:root` i w `[data-theme="light"]`; `--jb-color-bg` = `#0f0f0f` w `:root` i `#f2f2f2` w `[data-theme="light"]`; blok `@media (prefers-color-scheme: light)` z `:root:not([data-theme])`; `--jb-radius-lg: 16px`; `--jb-tracking-tight: -0.03em`.
-  - `contrast.test.ts`: z `dist/tokens.json` liczy kontrast WCAG; `text`/`bg`, `text`/`surface`, `text-muted`/`bg` ≥ 4.5 w obu motywach; `on-accent`/`accent` ≥ 4.5; `text-subtle`/`bg` ≥ 3.
+  - `contrast.test.ts`: z `dist/tokens.json` liczy kontrast WCAG w obu motywach; każde z `text`, `text-muted`, `text-subtle`, `accent-text` na każdym z `bg`, `surface`, `surface-2` ≥ 4.5; `on-accent` na `accent` i `accent-hover` ≥ 4.5; `border-strong` i `focus` na `bg` i `surface` ≥ 3.
 - [ ] **Step 3: `npm test` → FAIL (brak `dist/`)**
 - [ ] **Step 4: Tokeny DTCG i `scripts/build-tokens.mjs`** (dwa przebiegi Style Dictionary: motyw ciemny do selektora `:root`, jasny do `[data-theme="light"]` i do bloku media; formaty `css/variables` i `json/flat`). Skala tekstu i odstępów odczytana z eksportów; wartości spoza specyfikacji (accent-hover, cienie, szkło jasne) to decyzje wykonawcy, zapisane komentarzem `$description` w tokenie.
-- [ ] **Step 5: `npm run build:tokens && npm test` → PASS.** Jeśli kontrast nie przechodzi dla wartości z Figmy, nie zmieniaj ich po cichu: zapisz, które para nie przechodzi, i zgłoś.
+- [ ] **Step 5: `npm run build:tokens && npm test` → PASS.** Wartości z Figmy, które nie przechodzą, zastąp najbliższym przechodzącym odcieniem i wypisz każdą zmianę (stara → nowa, kontrast) do sekcji „Zmiany względem Figmy” w README oraz w podsumowaniu dla Jakuba.
 - [ ] **Step 6: Commit** `Add design tokens and token build`
 
 ### Task 2: Fonty i style bazowe
