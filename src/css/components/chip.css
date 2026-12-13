@@ -18,7 +18,7 @@
   background: var(--jb-color-surface);
   color: var(--jb-color-text);
   font-size: var(--jb-text-sm);
-  font-weight: var(--jb-weight-medium);
+  font-weight: var(--jb-weight-regular);
   line-height: 1.2;
   cursor: pointer;
   transition:

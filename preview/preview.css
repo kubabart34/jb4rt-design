@@ -1,0 +1,28 @@
+/* Preview page layout only. Not part of the package. */
+.pv-frame { width: min(100% - 32px, 700px); margin-inline: auto; }
+.pv-screen { position: relative; min-height: 640px; overflow: hidden; padding-bottom: 96px; }
+.pv-screen .pv-frame { position: relative; padding-top: 16px; }
+.pv-shapes { position: absolute; inset: 0; pointer-events: none; }
+.pv-shapes span { position: absolute; width: 126px; height: 36px; background: var(--jb-color-accent); transform: rotate(33deg); }
+.pv-shapes span:nth-child(1) { left: calc(50% + 120px); top: -20px; }
+.pv-shapes span:nth-child(2) { left: calc(50% + 160px); top: 40px; }
+.pv-shapes span:nth-child(3) { left: calc(50% + 90px); top: 80px; width: 90px; }
+.pv-toolbox { display: grid; gap: 20px; padding-top: 128px; }
+.pv-toolbox .jb-page-title { margin-bottom: 12px; }
+.pv-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.pv-fab { position: absolute; right: 24px; bottom: 24px; }
+.pv-blog { display: grid; gap: 24px; padding: 96px 0 64px; }
+.pv-blog > .jb-page-title { text-align: center; }
+.pv-lead { max-width: 46ch; margin-inline: auto; text-align: center; color: var(--jb-color-text-muted); }
+.pv-search { width: min(100%, 440px); margin: 0 auto 32px; min-height: 48px; }
+.pv-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.pv-head h3 { font-size: var(--jb-text-xl); }
+.pv-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+.pv-ref { display: grid; gap: 20px; padding: 64px 0 96px; border-top: 1px solid var(--jb-color-border); }
+.pv-ref h3 { margin-top: 16px; font-size: var(--jb-text-lg); }
+.pv-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 12px; }
+.pv-swatch { display: grid; gap: 4px; font-size: var(--jb-text-xs); }
+.pv-swatch span { height: 48px; border-radius: var(--jb-radius-md); border: 1px solid var(--jb-color-border); }
+.pv-swatch small { color: var(--jb-color-text-muted); }
+.pv-type { display: grid; gap: 8px; }
+.pv-radii span { display: grid; place-items: center; width: 88px; height: 56px; background: var(--jb-color-surface-2); font-size: var(--jb-text-xs); }

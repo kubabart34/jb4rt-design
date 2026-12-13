@@ -11,11 +11,13 @@
     "build:tokens": "node scripts/build-tokens.mjs",
     "build:fonts": "node scripts/copy-fonts.mjs",
     "build:css": "node scripts/build-css.mjs",
-    "build": "npm run build:tokens && npm run build:fonts && npm run build:css && npm run build:react",
+    "build": "npm run build:tokens && npm run build:fonts && npm run build:css && npm run build:react && npm run build:preview",
     "lint:css": "stylelint \"src/css/**/*.css\"",
     "test": "vitest run",
     "build:react": "node -e \"require('fs').rmSync('dist/react',{recursive:true,force:true})\" && tsup && tsc -p tsconfig.build.json",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "build:preview": "node scripts/build-preview.mjs",
+    "preview": "node scripts/serve-preview.mjs"
   },
   "devDependencies": {
     "@fontsource-variable/space-grotesk": "^5.3.1",
@@ -28,6 +30,7 @@
     "@types/react-dom": "^19.3.0",
     "jsdom": "^29.1.1",
     "lucide-react": "^1.91.0",
+    "lucide-static": "^1.91.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "style-dictionary": "^4.4.0",
