@@ -1,0 +1,4 @@
+{
+  "duration": { "$type": "duration", "$value": "180ms" },
+  "ease": { "$type": "cubicBezier", "$value": "ease" }
+}

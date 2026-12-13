@@ -1,0 +1,27 @@
+{
+  "palette": {
+    "$description": "Primitive colors from the Figma Toolbox and Blog pages. Not exported as CSS variables; themes reference them.",
+    "$type": "color",
+    "gray": {
+      "0": { "$value": "#ffffff" },
+      "50": { "$value": "#f2f2f2" },
+      "100": { "$value": "#ebebeb" },
+      "150": { "$value": "#e0e0e0" },
+      "400": { "$value": "#a3a3a3" },
+      "500": { "$value": "#8a8a8a", "$description": "Figma #8A8A8A (Toolbox). Also light border-strong: Figma #A3A3A3 is 2.2:1 on #F2F2F2." },
+      "600": { "$value": "#666666", "$description": "Replaces Figma #737373/#9A9A9A as subtle text and #262626/#2C2C2C as dark field borders (WCAG)." },
+      "650": { "$value": "#5e5e5e" },
+      "800": { "$value": "#2c2c2c" },
+      "850": { "$value": "#262626" },
+      "900": { "$value": "#222222" },
+      "925": { "$value": "#181818" },
+      "950": { "$value": "#141414" },
+      "975": { "$value": "#0f0f0f" }
+    },
+    "blue": {
+      "300": { "$value": "#4d8ef7", "$description": "Lighter accent for text on dark backgrounds: #146EF5 is 4.2:1 on #0F0F0F." },
+      "500": { "$value": "#146ef5", "$description": "Blog accent, chosen by Jakub." },
+      "600": { "$value": "#0f62e6", "$description": "Hover, and accent text on light backgrounds: #146EF5 is 4.1:1 on #F2F2F2." }
+    }
+  }
+}

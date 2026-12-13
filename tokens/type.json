@@ -1,0 +1,28 @@
+{
+  "font": {
+    "sans": { "$type": "fontFamily", "$value": "\"Space Grotesk\", ui-sans-serif, system-ui, sans-serif" },
+    "mono": { "$type": "fontFamily", "$value": "\"Space Mono\", ui-monospace, monospace" }
+  },
+  "text": {
+    "$type": "dimension",
+    "xs": { "$value": "12px" }, "sm": { "$value": "14px" }, "md": { "$value": "16px" },
+    "lg": { "$value": "20px" }, "xl": { "$value": "24px" }, "2xl": { "$value": "36px" },
+    "3xl": { "$value": "48px", "$description": "Toolbox page title (Pobierz wideo)." },
+    "4xl": { "$value": "64px", "$description": "Blog hero title." }
+  },
+  "weight": {
+    "$type": "fontWeight",
+    "regular": { "$value": "400" }, "medium": { "$value": "500" },
+    "semibold": { "$value": "600" }, "bold": { "$value": "700" }
+  },
+  "leading": {
+    "$type": "number",
+    "tight": { "$value": "1.1" }, "snug": { "$value": "1.3" }, "normal": { "$value": "1.5" }
+  },
+  "tracking": {
+    "$type": "dimension",
+    "tight": { "$value": "-0.03em", "$description": "Headings (Jakub: slightly tighter than default)." },
+    "normal": { "$value": "-0.01em" },
+    "mono": { "$value": "0.04em" }
+  }
+}

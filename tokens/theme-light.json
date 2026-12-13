@@ -1,0 +1,20 @@
+{
+  "color": {
+    "$type": "color",
+    "bg": { "$value": "{palette.gray.50}" },
+    "surface": { "$value": "{palette.gray.0}" },
+    "surface-2": { "$value": "{palette.gray.100}" },
+    "border": { "$value": "{palette.gray.150}", "$description": "Decorative dividers only." },
+    "border-strong": { "$value": "{palette.gray.500}", "$description": "Boundaries of interactive controls, ≥3:1." },
+    "text": { "$value": "{palette.gray.950}" },
+    "text-muted": { "$value": "{palette.gray.650}" },
+    "text-subtle": { "$value": "{palette.gray.600}" },
+    "accent": { "$value": "{palette.blue.500}" },
+    "accent-hover": { "$value": "{palette.blue.600}" },
+    "accent-text": { "$value": "{palette.blue.600}" },
+    "on-accent": { "$value": "{palette.gray.0}" },
+    "focus": { "$value": "{palette.blue.500}" },
+    "glass-fill": { "$value": "rgba(255, 255, 255, 0.72)" },
+    "glass-border": { "$value": "rgba(0, 0, 0, 0.08)" }
+  }
+}
