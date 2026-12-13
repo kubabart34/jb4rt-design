@@ -2,7 +2,13 @@ import type { LucideIcon } from "lucide-react";
 import { forwardRef, type InputHTMLAttributes, type ReactNode } from "react";
 import { cx } from "./cx.js";
 
-export type InputGroupProps = InputHTMLAttributes<HTMLInputElement> & {
+/** Fields in the design have no visible label, so an accessible name is required. */
+type AccessibleName =
+  | { "aria-label": string; "aria-labelledby"?: string }
+  | { "aria-labelledby": string; "aria-label"?: string };
+
+export type InputGroupProps = Omit<InputHTMLAttributes<HTMLInputElement>, "aria-label" | "aria-labelledby"> &
+  AccessibleName & {
   icon?: LucideIcon;
   /** Keyboard shortcut hint, e.g. "/". Display only; wiring the key is up to the page. */
   shortcut?: string;

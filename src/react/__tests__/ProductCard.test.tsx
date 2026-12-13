@@ -27,3 +27,11 @@ describe("ProductCard", () => {
     expect(screen.getByRole("link")).toHaveAttribute("data-custom");
   });
 });
+
+describe("ProductCard text", () => {
+  it("does not single-line truncate the title or meta", () => {
+    const { container } = render(<ProductCard index={5} title="Raspberry Pi 5 Starter Kit 8GB" meta={["Raspberry", "Tech"]} href="/p/5" />);
+    expect(container.querySelector(".jb-product-card__title")).not.toHaveClass("jb-truncate");
+    expect(container.querySelector(".jb-product-card__meta")).not.toHaveClass("jb-truncate");
+  });
+});

@@ -34,10 +34,14 @@
   object-fit: cover;
 }
 
+/* On a surface pill so it stays readable over any product photo. */
 .jb-product-card__index {
   position: absolute;
-  top: var(--jb-space-3);
-  left: var(--jb-space-3);
+  top: var(--jb-space-2);
+  left: var(--jb-space-2);
+  padding: var(--jb-space-1) var(--jb-space-2);
+  border-radius: var(--jb-radius-pill);
+  background: var(--jb-color-surface);
   color: var(--jb-color-text-muted);
 }
 
@@ -65,7 +69,14 @@
   color: var(--jb-color-text-muted);
 }
 
+/* Two lines, then ellipsis: long names stay distinguishable. */
 .jb-product-card__title {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow-wrap: anywhere;
   padding: 0 var(--jb-space-2);
   font-size: var(--jb-text-md);
   font-weight: var(--jb-weight-semibold);
@@ -84,11 +95,15 @@
   border-radius: inherit;
 }
 
-.jb-product-card__title a:focus-visible {
-  outline: none;
-}
+/* Where :has() works, move the focus ring from the link to the whole card;
+   elsewhere the link keeps its own ring from base.css. */
+@supports selector(:has(*)) {
+  .jb-product-card__title a:focus-visible {
+    outline: none;
+  }
 
-.jb-product-card:has(.jb-product-card__title a:focus-visible) {
-  outline: 2px solid var(--jb-color-focus);
-  outline-offset: 2px;
+  .jb-product-card:has(.jb-product-card__title a:focus-visible) {
+    outline: 2px solid var(--jb-color-focus);
+    outline-offset: 2px;
+  }
 }

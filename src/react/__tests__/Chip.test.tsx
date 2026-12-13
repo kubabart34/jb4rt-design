@@ -31,3 +31,10 @@ describe("ChipGroup", () => {
     expect(screen.getByRole("group", { name: "Jakość" })).toHaveClass("jb-chip-group");
   });
 });
+
+describe("Chip text", () => {
+  it("lets long labels wrap instead of truncating", () => {
+    const { container } = render(<Chip>Bardzo długa nazwa kategorii</Chip>);
+    expect(container.querySelector(".jb-truncate")).toBeNull();
+  });
+});

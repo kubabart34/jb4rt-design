@@ -59,7 +59,7 @@
   --jb-color-accent-text: #4d8ef7;
   --jb-color-on-accent: #ffffff;
   --jb-color-focus: #146ef5;
-  --jb-color-glass-fill: rgba(255, 255, 255, 0.06);
+  --jb-color-glass-fill: rgba(15, 15, 15, 0.72);
   --jb-color-glass-border: rgba(255, 255, 255, 0.14);
 }
 
@@ -344,6 +344,8 @@ a {
   font-size: var(--jb-text-sm);
   font-weight: var(--jb-weight-regular);
   line-height: 1.2;
+  text-align: start;
+  overflow-wrap: anywhere;
   cursor: pointer;
   transition:
     background var(--jb-duration) var(--jb-ease),
@@ -615,10 +617,14 @@ a {
   object-fit: cover;
 }
 
+/* On a surface pill so it stays readable over any product photo. */
 .jb-product-card__index {
   position: absolute;
-  top: var(--jb-space-3);
-  left: var(--jb-space-3);
+  top: var(--jb-space-2);
+  left: var(--jb-space-2);
+  padding: var(--jb-space-1) var(--jb-space-2);
+  border-radius: var(--jb-radius-pill);
+  background: var(--jb-color-surface);
   color: var(--jb-color-text-muted);
 }
 
@@ -646,7 +652,14 @@ a {
   color: var(--jb-color-text-muted);
 }
 
+/* Two lines, then ellipsis: long names stay distinguishable. */
 .jb-product-card__title {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow-wrap: anywhere;
   padding: 0 var(--jb-space-2);
   font-size: var(--jb-text-md);
   font-weight: var(--jb-weight-semibold);
@@ -665,11 +678,15 @@ a {
   border-radius: inherit;
 }
 
-.jb-product-card__title a:focus-visible {
-  outline: none;
-}
+/* Where :has() works, move the focus ring from the link to the whole card;
+   elsewhere the link keeps its own ring from base.css. */
+@supports selector(:has(*)) {
+  .jb-product-card__title a:focus-visible {
+    outline: none;
+  }
 
-.jb-product-card:has(.jb-product-card__title a:focus-visible) {
-  outline: 2px solid var(--jb-color-focus);
-  outline-offset: 2px;
+  .jb-product-card:has(.jb-product-card__title a:focus-visible) {
+    outline: 2px solid var(--jb-color-focus);
+    outline-offset: 2px;
+  }
 }

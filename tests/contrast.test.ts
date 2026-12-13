@@ -39,3 +39,22 @@ describe.each(["dark", "light"] as const)("WCAG 2.2 AA contrast, %s theme", (nam
     expect(contrast(t[fg], t[bg])).toBeGreaterThanOrEqual(3);
   });
 });
+
+/** Composites an rgba() glass fill over an opaque backdrop and returns hex. */
+function over(rgba: string, backdrop: string): string {
+  const m = rgba.match(/rgba\((\d+),\s*(\d+),\s*(\d+),\s*([\d.]+)\)/);
+  if (!m) throw new Error(`not rgba: ${rgba}`);
+  const a = Number(m[4]);
+  const b = backdrop.replace("#", "");
+  return "#" + [1, 2, 3].map((i, k) => {
+    const v = Math.round(Number(m[i]) * a + parseInt(b.slice(k * 2, k * 2 + 2), 16) * (1 - a));
+    return v.toString(16).padStart(2, "0");
+  }).join("");
+}
+
+describe.each(["dark", "light"] as const)("glass keeps text readable over any content, %s theme", (name) => {
+  it.each(["#ffffff", "#000000"])("text on glass over %s ≥ 4.5", (backdrop) => {
+    const t = tokens()[name];
+    expect(contrast(t["color-text"], over(t["color-glass-fill"], backdrop))).toBeGreaterThanOrEqual(4.5);
+  });
+});

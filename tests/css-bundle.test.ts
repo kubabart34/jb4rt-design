@@ -58,3 +58,19 @@ describe("CSS components", () => {
     expect(bundle()).toContain("@supports not (backdrop-filter");
   });
 });
+
+describe("review fixes", () => {
+  it("puts the card index on a surface pill so it stays readable over photos", () => {
+    const body = ruleBody(bundle(), ".jb-product-card__index");
+    expect(body).toContain("background: var(--jb-color-surface)");
+  });
+
+  it("clamps product titles to two lines instead of a single-line ellipsis", () => {
+    const body = ruleBody(bundle(), ".jb-product-card__title");
+    expect(body).toContain("-webkit-line-clamp: 2");
+  });
+
+  it("removes the card link outline only where :has() can draw the card focus ring", () => {
+    expect(bundle()).toMatch(/@supports selector\(:has\(\*\)\)\s*{[^@]*\.jb-product-card__title a:focus-visible/);
+  });
+});

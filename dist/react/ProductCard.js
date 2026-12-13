@@ -19,8 +19,8 @@ function ProductCard({
       /* @__PURE__ */ jsx("span", { className: "jb-product-card__index jb-mono", children: String(index).padStart(3, "0") }),
       /* @__PURE__ */ jsx("span", { className: "jb-product-card__link", "aria-hidden": "true", children: /* @__PURE__ */ jsx(ArrowUpRight, {}) })
     ] }),
-    meta.length > 0 && /* @__PURE__ */ jsx("p", { className: "jb-product-card__meta jb-mono jb-truncate", children: meta.join(" \xB7 ") }),
-    /* @__PURE__ */ jsx(Heading, { className: "jb-product-card__title jb-truncate", children: /* @__PURE__ */ jsx(Link, { href, children: title }) })
+    meta.length > 0 && /* @__PURE__ */ jsx("p", { className: "jb-product-card__meta jb-mono", children: meta.join(" \xB7 ") }),
+    /* @__PURE__ */ jsx(Heading, { className: "jb-product-card__title", children: /* @__PURE__ */ jsx(Link, { href, children: title }) })
   ] });
 }
 export {

@@ -20,6 +20,8 @@
   font-size: var(--jb-text-sm);
   font-weight: var(--jb-weight-regular);
   line-height: 1.2;
+  text-align: start;
+  overflow-wrap: anywhere;
   cursor: pointer;
   transition:
     background var(--jb-duration) var(--jb-ease),

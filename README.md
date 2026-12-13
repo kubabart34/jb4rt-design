@@ -85,7 +85,7 @@ Tokeny edytuje się w `tokens/*.json` (format W3C Design Tokens), style w `src/c
 | Ciemny `text-subtle` | `#737373` (4.0:1 na `#0F0F0F`) | `#8A8A8A` (z Figmy Toolbox) | 4.6:1 na `#222222` |
 | Jasny `accent-text` | `#146EF5` (4.1:1 na `#F2F2F2`) | `#0F62E6` | 4.5:1 na `#EBEBEB` |
 | Ciemny `accent-text` | `#146EF5` (4.2:1 na `#0F0F0F`) | `#4D8EF7` | 5.0:1 na `#222222` |
-| Jasny `border-strong` (pola, chipy) | `#E0E0E0` / `#A3A3A3` | `#8A8A8A` | 3.1:1 na `#F2F2F2` |
-| Ciemny `border-strong` (pola, chipy) | `#262626` | `#666666` | 3.1:1 na `#181818` |
+| Jasny `border-strong` (pola) | `#E0E0E0` / `#A3A3A3` | `#8A8A8A` | 3.1:1 na `#F2F2F2` |
+| Ciemny `border-strong` (pola) | `#262626` | `#666666` | 3.1:1 na `#181818` |
 
-`accent` (`#146EF5`) zostaje bez zmian jako tło przycisków (biały tekst 4.6:1) i w dużych nagłówkach. Ozdobne linie (`border`) zostają jak w Figmie.
+`accent` (`#146EF5`) zostaje bez zmian jako tło przycisków (biały tekst 4.6:1) i w dużych nagłówkach. Ozdobne linie (`border`) zostają jak w Figmie. Przyciski i chipy mają widoczny tekst, więc zostają przy szklanej ramce; mocniejsza ramka jest tylko na polach (WCAG 1.4.11). Szkło w ciemnym motywie jest prawie nieprzezroczyste (`rgba(15,15,15,0.72)` zamiast bieli 6%), żeby tekst w pasku był czytelny także nad jasnymi zdjęciami.

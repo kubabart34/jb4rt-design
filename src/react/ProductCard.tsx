@@ -36,8 +36,8 @@ export function ProductCard({
           <ArrowUpRight />
         </span>
       </div>
-      {meta.length > 0 && <p className="jb-product-card__meta jb-mono jb-truncate">{meta.join(" · ")}</p>}
-      <Heading className="jb-product-card__title jb-truncate">
+      {meta.length > 0 && <p className="jb-product-card__meta jb-mono">{meta.join(" · ")}</p>}
+      <Heading className="jb-product-card__title">
         <Link href={href}>{title}</Link>
       </Heading>
     </article>

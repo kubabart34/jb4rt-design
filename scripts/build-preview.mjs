@@ -12,8 +12,8 @@ const logo = `<svg aria-hidden="true" width="20" height="26" viewBox="0 0 20 26"
 
 const card = (index, title, meta) => `<article class="jb-product-card">
         <div class="jb-product-card__media">${icon("image")}<span class="jb-product-card__index jb-mono">${String(index).padStart(3, "0")}</span><span class="jb-product-card__link" aria-hidden="true">${icon("arrow-up-right")}</span></div>
-        <p class="jb-product-card__meta jb-mono jb-truncate">${meta}</p>
-        <h4 class="jb-product-card__title jb-truncate"><a href="#">${title}</a></h4>
+        <p class="jb-product-card__meta jb-mono">${meta}</p>
+        <h4 class="jb-product-card__title"><a href="#">${title}</a></h4>
       </article>`;
 
 const html = readFileSync("preview/template.html", "utf8")

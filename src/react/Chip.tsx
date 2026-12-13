@@ -12,7 +12,7 @@ export const Chip = forwardRef<HTMLButtonElement, ChipProps>(function Chip(
 ) {
   return (
     <button ref={ref} type={type} aria-pressed={selected} className={cx("jb-chip", className)} {...rest}>
-      <span className="jb-truncate">{children}</span>
+      <span>{children}</span>
       {count !== undefined && <span className="jb-chip__count">{count}</span>}
     </button>
   );

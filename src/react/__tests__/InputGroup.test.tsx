@@ -21,3 +21,11 @@ describe("InputGroup", () => {
     expect(screen.getByRole("button", { name: "Pobierz" }).parentElement).toHaveClass("jb-input-group__action");
   });
 });
+
+describe("InputGroup naming", () => {
+  it("requires an accessible name at the type level", () => {
+    // @ts-expect-error aria-label or aria-labelledby is required
+    render(<InputGroup placeholder="Szukaj" />);
+    render(<InputGroup aria-labelledby="x" />);
+  });
+});

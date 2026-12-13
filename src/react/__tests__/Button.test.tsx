@@ -39,3 +39,24 @@ describe("Button", () => {
     expect(ref.current).toBeInstanceOf(HTMLButtonElement);
   });
 });
+
+describe("Button asChild props", () => {
+  it("passes aria attributes, handlers and the icon to the child", () => {
+    const onClick = () => {};
+    const { container } = render(
+      <Button asChild icon={Download} aria-label="Pobierz plik" onClick={onClick}>
+        <a href="/f">Pobierz</a>
+      </Button>,
+    );
+    const link = screen.getByRole("link", { name: "Pobierz plik" });
+    expect(link).toHaveAttribute("href", "/f");
+    expect(link.querySelector("svg")).toHaveAttribute("aria-hidden", "true");
+    expect(container.textContent).toBe("Pobierz");
+  });
+
+  it("forwards ref to the child", () => {
+    const ref = createRef<HTMLAnchorElement>();
+    render(<Button asChild ref={ref as never}><a href="/r">R</a></Button>);
+    expect(ref.current).toBeInstanceOf(HTMLAnchorElement);
+  });
+});
