@@ -1,6 +1,6 @@
 # jb4rt-design: wspólny system designu
 
-Data: 2026-12-13 · Status: do akceptacji
+Data: 2026-12-13 · Status: zaakceptowany (z warstwą React)
 
 ## Po co
 
@@ -13,11 +13,11 @@ Jakub ma kilka projektów pod nową domeną `jb4rt.com`: stronę główną (baza
 - Jedno źródło tokenów (kolory, typografia, odstępy, zaokrąglenia, szkło, ruch) dla motywu ciemnego i jasnego.
 - Bazowe style i komponenty w czystym CSS, działające tak samo w Next.js (strona główna, CMP) i w oknie pywebview (aplikacja Toolbox).
 - Strona podglądu wszystkich tokenów i komponentów w obu motywach.
+- Komponenty React (TypeScript) dla projektów w Next.js, zbudowane na tych samych klasach CSS.
 - Wersje przez tagi git; projekty instalują konkretną wersję.
 
 ## Poza zakresem (na teraz)
 
-- Komponenty React: dopiero gdy przy migracji projektów okaże się, że się powtarzają.
 - Preset Tailwind: żaden projekt go nie używa.
 - Przenoszenie projektów na system: to osobne, kolejne kroki (CMP, strona Toolboxa, strona główna, aplikacja Toolbox).
 - Automatyczna synchronizacja z Figmą: darmowy plan Figmy ma zbyt mały limit MCP.
@@ -72,13 +72,25 @@ Pozostałe:
 
 Z Figmy: szklany pasek nawigacji (logo, ikony środkowe, przycisk motywu), okrągły przycisk-ikona, przycisk główny i drugorzędny, pole z przyciskiem w środku (link + „Pobierz”, wyszukiwarka ze skrótem `/`), chip (zaznaczony/niezaznaczony, z licznikiem), karta produktu (numer, obrazek, etykieta mono, nazwa, strzałka), pływający przycisk z plakietką, nagłówek strony z akcentowanym słowem.
 
+## Komponenty React
+
+Decyzja Jakuba: warstwa React od pierwszej wersji, bo strona główna i CMP są w Next.js.
+
+- Import: `jb4rt-design/react`, a style osobno raz w layoucie: `import "jb4rt-design/css"`. CSS zostaje podstawą, React tylko nakłada typy i składanie klas, więc wygląd jest identyczny w React i w aplikacji Toolbox.
+- TypeScript, typy w paczce. Zależności `peer`: `react` (18 i 19) i `lucide-react`; ikony przekazuje się jako komponent Lucide.
+- Komponenty bez stanu działają jako Server Components w Next.js; tylko te, które potrzebują przeglądarki (przełącznik motywu), mają `"use client"`.
+- Zestaw odpowiada komponentom CSS: `Nav`, `IconButton`, `Button`, `InputGroup` (pole z przyciskiem), `Chip` / `ChipGroup`, `ProductCard`, `Fab` z plakietką, `PageTitle` z akcentem, `ThemeToggle`. Elementy przekazują dalej natywne atrybuty (`ref`, `className`, `aria-*`), a linki mogą być renderowane jako `next/link` (wzorzec `asChild` lub prop `as`, do wyboru wykonawcy).
+- Dostępność: pełna obsługa klawiatury, widoczny focus, `aria-pressed` dla chipów, etykiety dla przycisków z samą ikoną.
+- Build: `tsup` do ESM + deklaracji typów w `dist/react/`. Testy: Vitest + Testing Library.
+
 ## Struktura repo
 
 ```
 tokens/            źródło DTCG (color, type, space, radius, effect, motion)
 src/css/           base.css (reset, typografia), components/*.css
+src/react/         komponenty React (TypeScript) i ich testy
 fonts/             Space Grotesk, Space Mono (woff2 + licencje)
-dist/              wynik builda: tokens.css, jb4rt.css (wszystko razem), tokens.json
+dist/              wynik builda: tokens.css, jb4rt.css (wszystko razem), tokens.json, react/
 preview/           strona podglądu obu motywów
 docs/              ten dokument, zasady użycia
 ```
@@ -88,6 +100,7 @@ Build: `npm run build` (Style Dictionary + złożenie CSS). `dist/` jest commito
 ## Sprawdzenie
 
 - Build przechodzi, a `dist/` zgadza się z tokenami (skrypt w CI lub `npm test`).
+- Testy komponentów React (render, warianty, klawiatura, atrybuty ARIA) przechodzą, a paczka importuje się w świeżym projekcie Next.js bez błędów.
 - Kontrast tekstu do tła i `on-accent` na `accent` co najmniej WCAG AA.
 - Podgląd porównany wizualnie ze zrzutem Toolboxa i stroną Blog w obu motywach.
 
