@@ -2,6 +2,17 @@ import { defineConfig } from "vitest/config";
 
 export default defineConfig({
   test: {
-    include: ["tests/**/*.test.ts", "src/**/*.test.{ts,tsx}"],
+    projects: [
+      { test: { name: "build", include: ["tests/**/*.test.ts"], environment: "node" } },
+      {
+        esbuild: { jsx: "automatic" },
+        test: {
+          name: "react",
+          include: ["src/react/**/*.test.tsx"],
+          environment: "jsdom",
+          setupFiles: ["src/react/__tests__/setup.ts"],
+        },
+      },
+    ],
   },
 });

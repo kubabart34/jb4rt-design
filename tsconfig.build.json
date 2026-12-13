@@ -1,0 +1,13 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "emitDeclarationOnly": true,
+    "declaration": true,
+    "outDir": "dist/react",
+    "rootDir": "src/react",
+    "types": []
+  },
+  "include": ["src/react"],
+  "exclude": ["src/react/__tests__"]
+}
