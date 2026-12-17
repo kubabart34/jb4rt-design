@@ -7,7 +7,7 @@ Wspólny system designu projektów jb4rt (strona główna, CMP checker, Toolbox)
 Paczka nie jest w npm; instaluje się konkretną wersję prosto z GitHuba:
 
 ```sh
-npm i github:kubabart34/jb4rt-design#v0.1.0
+npm i github:kubabart34/jb4rt-design#v0.2.0
 ```
 
 Nowa wersja = nowy tag. Projekt przechodzi na nią świadomie, zmieniając tag w `package.json`.
@@ -57,6 +57,12 @@ Skopiuj `dist/jb4rt.css` i katalog `fonts/` obok siebie (`dist/` i `fonts/` w ty
 ```
 
 Wszystkie klasy i warianty są na stronie podglądu.
+
+## Czcionki
+
+- `--jb-font-sans` (Space Grotesk): domyślna, nagłówki, nazwy i interfejs.
+- `--jb-font-secondary` (Inter): dłuższe teksty i drobny tekst. Klasa `jb-secondary` na bloku tekstu albo na `<body>` (wtedy nagłówkom trzeba ustawić `--jb-font-sans`).
+- `--jb-font-mono` (Space Mono): numery i etykiety techniczne.
 
 ## Motyw
 

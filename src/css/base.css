@@ -72,6 +72,11 @@ a {
   min-width: 0;
 }
 
+/* Secondary typeface (Inter) for body copy; wrap a text block or set it on <body>. */
+.jb-secondary {
+  font-family: var(--jb-font-secondary);
+}
+
 .jb-mono {
   font-family: var(--jb-font-mono);
   font-size: var(--jb-text-xs);

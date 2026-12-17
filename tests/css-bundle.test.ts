@@ -11,6 +11,13 @@ describe("dist/jb4rt.css", () => {
     expect(bundle()).toMatch(/@font-face\s*{[^}]*font-family:\s*"Space Mono"/);
   });
 
+  it("ships Inter as the secondary font without changing the body font", () => {
+    expect(bundle()).toMatch(/@font-face\s*{[^}]*font-family:\s*Inter/);
+    expect(bundle()).toMatch(/--jb-font-secondary: Inter/);
+    expect(ruleBody(bundle(), ".jb-secondary")).toContain("font-family: var(--jb-font-secondary)");
+    expect(ruleBody(bundle(), "body")).toContain("font-family: var(--jb-font-sans)");
+  });
+
   it("points every font url at a file shipped in fonts/", () => {
     const urls = [...bundle().matchAll(/url\("?([^")]+)"?\)/g)].map((m) => m[1]);
     expect(urls.length).toBeGreaterThan(0);

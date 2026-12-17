@@ -1,6 +1,7 @@
 {
   "font": {
     "sans": { "$type": "fontFamily", "$value": "\"Space Grotesk\", ui-sans-serif, system-ui, sans-serif" },
+    "secondary": { "$type": "fontFamily", "$value": "Inter, ui-sans-serif, system-ui, sans-serif", "$description": "Body copy and small text on content pages; headings stay in sans." },
     "mono": { "$type": "fontFamily", "$value": "\"Space Mono\", ui-monospace, monospace" }
   },
   "text": {
