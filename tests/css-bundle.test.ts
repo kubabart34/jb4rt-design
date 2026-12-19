@@ -40,6 +40,18 @@ describe("dist/jb4rt.css", () => {
   });
 });
 
+describe("main site look", () => {
+  it("keeps the always-dark night colours outside the light theme overrides", () => {
+    const light = ruleBody(read("dist/tokens.css"), '[data-theme="light"]');
+    expect(light).not.toContain("--jb-night-bg");
+    expect(read("dist/tokens.css")).toContain("--jb-night-bg: #05070d");
+  });
+
+  it("does not let the beams keep playing for people who prefer less motion", () => {
+    expect(read("dist/react/Beams.js")).toContain("prefers-reduced-motion");
+  });
+});
+
 describe("CSS components", () => {
   const classes = [
     ".jb-nav", ".jb-nav__brand", ".jb-nav__links", ".jb-nav__actions",
@@ -51,6 +63,10 @@ describe("CSS components", () => {
     ".jb-product-card__meta", ".jb-product-card__title",
     ".jb-fab", ".jb-fab__badge",
     ".jb-page-title", ".jb-page-title__accent",
+    ".jb-topbar", ".jb-topbar__brand", ".jb-topbar__links", ".jb-topbar__actions", ".jb-square", ".jb-square--text",
+    ".jb-tags", ".jb-tag", ".jb-tag--status", ".jb-tag--type", ".jb-tag--tech", ".jb-tag--where",
+    ".jb-beams", ".jb-beams__pause", ".jb-light-hero", ".jb-light-hero__content", ".jb-light-hero__title", ".jb-light-hero__lead",
+    ".jb-light-footer", ".jb-light-footer__question", ".jb-light-footer__word", ".jb-light-footer__end",
   ];
 
   it.each(classes)("ships %s", (cls) => {

@@ -9,3 +9,8 @@ export { PageTitle, type PageTitleProps } from "./PageTitle.js";
 export { Nav, type NavProps } from "./Nav.js";
 export { ThemeToggle, type ThemeToggleProps } from "./ThemeToggle.js";
 export { themeInitScript } from "./themeScript.js";
+export { Beams } from "./Beams.js";
+export { TopBar, type TopBarProps } from "./TopBar.js";
+export { Tags, type TagsProps, type TagGroup, type TagTone } from "./Tags.js";
+export { LightHero, type LightHeroProps } from "./LightHero.js";
+export { LightFooter, type LightFooterProps } from "./LightFooter.js";

@@ -1,0 +1,78 @@
+{
+  "night": {
+    "$description": "Always-dark sections (light hero, light footer, top bar over them). Same in both themes.",
+    "bg": {
+      "$type": "color",
+      "$value": "#05070d"
+    },
+    "glow": {
+      "$type": "color",
+      "$value": "#0b2c66",
+      "$description": "Radial glow behind the beams before WebGL starts."
+    },
+    "text": {
+      "$type": "color",
+      "$value": "#f2f2f2"
+    },
+    "text-soft": {
+      "$type": "color",
+      "$value": "#dfe5ef"
+    },
+    "text-muted": {
+      "$type": "color",
+      "$value": "#cbd3e0"
+    },
+    "line": {
+      "$type": "color",
+      "$value": "rgb(255 255 255 / 14%)"
+    },
+    "underline": {
+      "$type": "color",
+      "$value": "rgb(255 255 255 / 35%)"
+    },
+    "fill": {
+      "$type": "color",
+      "$value": "rgb(5 7 13 / 72%)",
+      "$description": "Top bar background once scrolled over a light hero."
+    },
+    "shade": {
+      "$type": "color",
+      "$value": "rgb(9 11 17 / 72%)"
+    },
+    "tag": {
+      "$type": "color",
+      "status-bg": {
+        "$value": "#0e274f"
+      },
+      "status-text": {
+        "$value": "#b4d1ff"
+      },
+      "status-dot": {
+        "$value": "#5c9dff"
+      },
+      "type-bg": {
+        "$value": "#122039"
+      },
+      "type-text": {
+        "$value": "#c3d3ec"
+      },
+      "tech-bg": {
+        "$value": "#0c172a"
+      },
+      "tech-text": {
+        "$value": "#8fb3e8"
+      },
+      "where-bg": {
+        "$value": "#080f1c"
+      },
+      "where-text": {
+        "$value": "#7f9fcb"
+      }
+    },
+    "bright": {
+      "$type": "color",
+      "$value": "#ffffff",
+      "$description": "The big footer word."
+    }
+  }
+}

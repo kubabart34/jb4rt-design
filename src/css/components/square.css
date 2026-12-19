@@ -1,0 +1,48 @@
+/* Square control of the main site: 44px icon or short text (EN), or a text link with --text. */
+.jb-square {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--jb-color-border);
+  border-radius: var(--jb-radius-square);
+  background: transparent;
+  color: inherit;
+  font-size: var(--jb-text-sm);
+  font-weight: var(--jb-weight-medium);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background 0.25s,
+    color 0.25s,
+    border-color 0.25s;
+}
+
+.jb-square svg {
+  width: 18px;
+  height: 18px;
+}
+
+.jb-topbar--dark .jb-square,
+.jb-light-hero .jb-square {
+  border-color: var(--jb-night-line);
+}
+
+.jb-square:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.jb-square:hover:not(:disabled) {
+  border-color: var(--jb-color-accent);
+  background: var(--jb-color-accent);
+  color: var(--jb-color-on-accent);
+}
+
+.jb-square--text {
+  width: auto;
+  padding-inline: var(--jb-space-4);
+  white-space: nowrap;
+}

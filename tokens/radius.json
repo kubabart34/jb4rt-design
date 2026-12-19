@@ -1,3 +1,28 @@
-{ "radius": { "$type": "dimension",
-  "sm": { "$value": "10px" }, "md": { "$value": "12px" }, "lg": { "$value": "16px" },
-  "xl": { "$value": "20px" }, "2xl": { "$value": "30px", "$description": "Nav bottom corners (Figma)." }, "pill": { "$value": "999px" } } }
+{
+  "radius": {
+    "$type": "dimension",
+    "sm": {
+      "$value": "10px"
+    },
+    "md": {
+      "$value": "12px"
+    },
+    "lg": {
+      "$value": "16px"
+    },
+    "xl": {
+      "$value": "20px"
+    },
+    "2xl": {
+      "$value": "30px",
+      "$description": "Nav bottom corners (Figma)."
+    },
+    "pill": {
+      "$value": "999px"
+    },
+    "square": {
+      "$value": "3px",
+      "$description": "Square controls and tags of the main site."
+    }
+  }
+}

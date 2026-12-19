@@ -1,4 +1,15 @@
 {
-  "duration": { "$type": "duration", "$value": "180ms" },
-  "ease": { "$type": "cubicBezier", "$value": "ease" }
+  "duration": {
+    "$type": "duration",
+    "$value": "180ms"
+  },
+  "ease": {
+    "$type": "cubicBezier",
+    "$value": "ease"
+  },
+  "ease-out": {
+    "$type": "cubicBezier",
+    "$value": "cubic-bezier(0.2, 0.7, 0.1, 1)",
+    "$description": "Reveals, underlines and the footer word."
+  }
 }

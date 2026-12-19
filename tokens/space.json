@@ -36,6 +36,10 @@
     "12": {
       "$value": "48px"
     },
-    "$type": "dimension"
+    "$type": "dimension",
+    "gutter": {
+      "$value": "clamp(20px, 4vw, 58px)",
+      "$description": "Side padding of full-width layouts."
+    }
   }
 }

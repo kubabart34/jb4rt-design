@@ -6,8 +6,8 @@ const files = () => readdirSync(`${root}/dist/react`).filter((f) => f.endsWith("
 const isClient = (f: string) => /^\s*["']use client["']/.test(read(`dist/react/${f}`));
 
 describe("dist/react server/client boundary", () => {
-  it("marks only ThemeToggle as a client module", () => {
-    expect(files().filter(isClient)).toEqual(["ThemeToggle.js"]);
+  it("marks only Beams and ThemeToggle as client modules", () => {
+    expect(files().filter(isClient)).toEqual(["Beams.js", "ThemeToggle.js"]);
   });
 
   it("exports themeInitScript from a server-safe module", () => {

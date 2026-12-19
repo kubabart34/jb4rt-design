@@ -4,7 +4,8 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import StyleDictionary from "style-dictionary";
 
-const shared = ["palette", "radius", "space", "type", "effect", "motion"].map((f) => `tokens/${f}.json`);
+// night.json: always-dark sections, emitted only in :root (not colour tokens, so no light override).
+const shared = ["palette", "radius", "space", "type", "effect", "motion", "night"].map((f) => `tokens/${f}.json`);
 
 async function resolve(theme) {
   const sd = new StyleDictionary({

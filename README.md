@@ -7,7 +7,7 @@ Wspólny system designu projektów jb4rt (strona główna, CMP checker, Toolbox)
 Paczka nie jest w npm; instaluje się konkretną wersję prosto z GitHuba:
 
 ```sh
-npm i github:kubabart34/jb4rt-design#v0.2.0
+npm i github:kubabart34/jb4rt-design#v0.3.0
 ```
 
 Nowa wersja = nowy tag. Projekt przechodzi na nią świadomie, zmieniając tag w `package.json`.
@@ -63,6 +63,19 @@ Wszystkie klasy i warianty są na stronie podglądu.
 - `--jb-font-sans` (Space Grotesk): domyślna, nagłówki, nazwy i interfejs.
 - `--jb-font-secondary` (Inter): dłuższe teksty i drobny tekst. Klasa `jb-secondary` na bloku tekstu albo na `<body>` (wtedy nagłówkom trzeba ustawić `--jb-font-sans`).
 - `--jb-font-mono` (Space Mono): numery i etykiety techniczne.
+
+## Strona główna: światło
+
+Elementy nowej strony jb4rt.com, zawsze ciemne (kolory `--jb-night-*` są takie same w obu motywach):
+
+- `Beams` (komponent kliencki): falki w WebGL. `variant`: `hero` i `page` mają przycisk pauzy, `card` rusza się po najechaniu na link, `footer` jest odbity w pionie i sam staje po kilku sekundach. Duże warianty lekko podążają za myszką. Bez WebGL zostaje tło rodzica, przy ograniczonym ruchu falki stoją.
+- `LightHero`: pełny ekran, tylko światło, tytuł (`jb-light-hero__title`) i krótki opis.
+- `LightFooter`: pytanie i jedno ogromne słowo-link, np. „Napisz.”. Dolny rząd to `children`; ostatni element ląduje po prawej.
+- `TopBar`: stały pasek na całą szerokość, linki na środku. Stany przez ref: `jb-topbar--dark`, `--over`, `--scrolled`.
+- `Tags`: fakty jako tagi w czterech odcieniach (`status`, `type`, `tech`, `where`).
+- Klasy `jb-square` i `jb-square--text`: kwadratowe przyciski paska.
+
+`--jb-light-fade` ustawia kolor, w który gaśnie dół hero i góra stopki (domyślnie tło strony).
 
 ## Motyw
 

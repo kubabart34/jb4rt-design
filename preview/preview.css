@@ -25,3 +25,11 @@
 .pv-swatch small { color: var(--jb-color-text-muted); }
 .pv-type { display: grid; gap: 8px; }
 .pv-radii span { display: grid; place-items: center; width: 88px; height: 56px; background: var(--jb-color-surface-2); font-size: var(--jb-text-xs); }
+.pv-site { padding: 48px 0 96px; border-top: 1px solid var(--jb-color-border); }
+.pv-note { width: min(100% - 32px, 700px); margin: 0 auto 16px; color: var(--jb-color-text-muted); }
+.pv-site-frame { position: relative; overflow: hidden; background: var(--jb-color-bg); --jb-light-fade: var(--jb-night-bg); }
+.pv-topbar { position: absolute; }
+.pv-hero { min-height: 560px; }
+.pv-tags { padding: 32px var(--jb-space-gutter); background: var(--jb-night-bg); }
+.pv-footer { min-height: 520px; }
+.pv-footer .jb-light-footer__word { font-size: min(18vw, 200px); }

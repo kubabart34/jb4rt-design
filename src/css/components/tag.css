@@ -1,0 +1,51 @@
+/* Project facts as tags: four quiet blues, one per group. Not interactive, so no button colour or border. */
+.jb-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--jb-space-2);
+  margin: 0;
+}
+
+.jb-tags > div {
+  display: contents;
+}
+
+.jb-tag {
+  display: flex;
+  align-items: center;
+  gap: var(--jb-space-2);
+  margin: 0;
+  padding: 5px 10px;
+  border-radius: var(--jb-radius-square);
+  font-size: var(--jb-text-sm);
+  line-height: 1.45;
+  cursor: default;
+}
+
+.jb-tag--status {
+  background: var(--jb-night-tag-status-bg);
+  color: var(--jb-night-tag-status-text);
+}
+
+.jb-tag--status::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--jb-night-tag-status-dot);
+}
+
+.jb-tag--type {
+  background: var(--jb-night-tag-type-bg);
+  color: var(--jb-night-tag-type-text);
+}
+
+.jb-tag--tech {
+  background: var(--jb-night-tag-tech-bg);
+  color: var(--jb-night-tag-tech-text);
+}
+
+.jb-tag--where {
+  background: var(--jb-night-tag-where-bg);
+  color: var(--jb-night-tag-where-text);
+}

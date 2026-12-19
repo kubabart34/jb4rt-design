@@ -5,6 +5,27 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>jb4rt-design · podgląd</title>
+  <section class="pv-site" aria-labelledby="site-title">
+    <h2 id="site-title" class="jb-visually-hidden">Strona główna jb4rt.com</h2>
+    <p class="pv-note jb-mono">Strona główna (zawsze ciemna). Falki rysuje komponent React <code>Beams</code>; tutaj widać tło, które zostaje bez WebGL.</p>
+    <div class="pv-site-frame">
+      <header class="jb-topbar jb-topbar--dark jb-topbar--over pv-topbar">
+        <a class="jb-topbar__brand" href="#"><svg class="pv-logo" aria-hidden="true" width="18" viewBox="-2.8 0 17.7 24.1" fill="var(--jb-color-accent)"><rect width="17.755" height="5.098" transform="rotate(33.1465)"/><rect x="0.292" y="10.028" width="17.755" height="5.098" transform="rotate(33.1465 0.292 10.028)"/></svg><span class="jb-topbar__brand-name">Lorem Ipsum</span></a>
+        <nav class="jb-topbar__links" aria-label="Przykład"><a href="#" aria-current="true">Lorem</a><a href="#">Ipsum</a></nav>
+        <div class="jb-topbar__actions"><a class="jb-square jb-square--text jb-topbar__wide" href="#">Napisz do mnie</a><a class="jb-square" href="#">EN</a></div>
+      </header>
+      <section class="jb-light-hero pv-hero">
+        <div class="jb-light-hero__content"><h3 class="jb-light-hero__title">Lorem ipsum dolor.</h3><p class="jb-light-hero__lead">Consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.</p></div>
+      </section>
+      <div class="pv-tags"><dl class="jb-tags"><div><dt class="jb-visually-hidden">Status</dt><dd class="jb-tag jb-tag--status">Lorem ipsum</dd></div><div><dt class="jb-visually-hidden">Rodzaj</dt><dd class="jb-tag jb-tag--type">Dolor sit</dd></div><div><dt class="jb-visually-hidden">Technologie</dt><dd class="jb-tag jb-tag--tech">React</dd><dd class="jb-tag jb-tag--tech">TypeScript</dd></div><div><dt class="jb-visually-hidden">Gdzie</dt><dd class="jb-tag jb-tag--where">Amet</dd></div></dl></div>
+      <footer class="jb-light-footer pv-footer">
+        <p class="jb-light-footer__question">Lorem ipsum dolor sit amet?</p>
+        <a class="jb-light-footer__word" href="#">Lorem.</a>
+        <div class="jb-light-footer__end"><span>© 2026 Lorem Ipsum</span><a href="#">Dolor sit</a><a href="#">Amet</a></div>
+      </footer>
+    </div>
+  </section>
+
   <script>try{var t=localStorage.getItem("jb-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
   <link rel="stylesheet" href="../dist/jb4rt.css">
   <link rel="stylesheet" href="preview.css">
@@ -17,7 +38,7 @@
     <div class="pv-frame">
       <svg class="pv-mark" aria-hidden="true" width="126" viewBox="-2.8 0 17.7 24.1" fill="var(--jb-color-accent)"><rect width="17.755" height="5.098" transform="rotate(33.1465)"/><rect x="0.292" y="10.028" width="17.755" height="5.098" transform="rotate(33.1465 0.292 10.028)"/></svg>
       <nav class="jb-nav" aria-label="Toolbox">
-        <a class="jb-nav__brand" href="#"><svg class="pv-logo" aria-hidden="true" width="18" viewBox="-2.8 0 17.7 24.1" fill="var(--jb-color-accent)"><rect width="17.755" height="5.098" transform="rotate(33.1465)"/><rect x="0.292" y="10.028" width="17.755" height="5.098" transform="rotate(33.1465 0.292 10.028)"/></svg>Toolbox</a>
+        <a class="jb-nav__brand" href="#">{{logo}}Toolbox</a>
         <div class="jb-nav__links">
           <a class="jb-icon-button" href="#" aria-current="page" aria-label="Wideo"><svg aria-hidden="true" class="lucide lucide-video" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5" /> <rect x="2" y="6" width="14" height="12" rx="2" /> </svg></a>
           <a class="jb-icon-button" href="#" aria-label="Muzyka"><svg aria-hidden="true" class="lucide lucide-music" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M21 16V3a1 1 0 0 0-1.28-.96l-10 2.917a1 1 0 0 0-.72.96V19" /> <circle cx="18" cy="16" r="3" /> <circle cx="6" cy="19" r="3" /> </svg></a>
