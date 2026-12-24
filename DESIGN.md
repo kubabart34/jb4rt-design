@@ -168,7 +168,7 @@ Ten plik mówi, jak projektować i pisać w rodzinie jb4rt. Czytają go ludzie i
 
 Portfolio i narzędzia jednej osoby, nie strona agencji ani startupu. Odbiorca ma w kilka sekund zrozumieć, co to jest i co może tu zrobić.
 
-Całą charakterystyczność niesie **jedna rzecz: wolne niebieskie światło w ciemności** (`Beams`). Reszta jest cicha: duży tytuł po lewej, krótki tekst, cienkie linie, proste kąty. Na ekranie jest najwyżej jeden taki element. Jeśli coś ma dodać „efektu”, a światło już jest, usuń to.
+Całą charakterystyczność niesie **jedna rzecz: wolne niebieskie światło w ciemności** (`Beams`). Reszta jest cicha: duży tytuł po lewej, krótki tekst, cienkie linie, proste kąty. W jednym widoku jest najwyżej jeden taki element. Jeśli coś ma dodać „efektu”, a światło już jest, usuń to.
 
 Kolejność decyzji przy nowym ekranie:
 
@@ -206,7 +206,7 @@ Nagłówek sekcji składa się z dwóch części: zwykłej i pogrubionej („Apl
 - Pierwszy ekran: światło na całą wysokość, na dole tytuł po lewej i krótki opis po prawej (`1fr` i `25em`). Główne pole narzędzia leży pod nimi na całą szerokość.
 - Dalej wiersze w proporcji 5:7: po lewej nagłówek, po prawej treść. Między wierszami cienka linia.
 - Listę rób jako wiersze z linią, a nie siatkę kart. Karta jest tylko dla rzeczy, w którą się wchodzi, np. projektu w sliderze.
-- Dwie pionowe linie po bokach (`.rails`) trzymają całą stronę razem.
+- Dwie pionowe linie po bokach trzymają całą stronę razem. Klasa `.rails` i rozmiary nagłówków podstron są na razie w CSS stron, a nie w paczce.
 - Odstępy bierz ze skali `--jb-space-*`. Bliskie sobie rzeczy mają 8–24 px, sekcje 48–120 px.
 - Zmiana układu przy 900 px i 640 px. Poniżej 640 px wszystko jest w jednej kolumnie. Strona działa od 320 px bez przewijania w bok.
 
@@ -224,9 +224,9 @@ Paczka zawiera też starsze, zaokrąglone elementy z projektu Toolbox w Figmie (
 
 ## Motion
 
-- **Światło** płynie wolno i lekko idzie za myszką. Na dużych ekranach ma przycisk pauzy, w kartach rusza się po najechaniu, w stopce samo staje.
+- **Światło** płynie wolno i lekko idzie za myszką. Na pierwszym ekranie ma przycisk pauzy, w kartach rusza się po najechaniu, w stopce staje samo przed upływem pięciu sekund.
 - **Tytuł strony** wjeżdża raz, słowo po słowie. To jedyne wejście na ekranie, które ma zwracać uwagę.
-- **Kontrolki** zmieniają kolor w 250 ms. Nie rosną, nie podskakują i nie świecą.
+- **Kontrolki** zmieniają kolor w 180–350 ms. Nie rosną, nie podskakują i nie świecą.
 - Nie dodawaj nowych animacji „pojawia się przy przewijaniu” do każdej sekcji. Ruch ma coś wyjaśniać: co się otworzyło, przesunęło albo skończyło.
 - Przy `prefers-reduced-motion` światło stoi, a tekst jest od razu widoczny. Treść nie może zniknąć, gdy skrypt się nie załaduje.
 
@@ -249,10 +249,10 @@ Pisz tak, jak Kuba powiedziałby to znajomemu przy komputerze: prosto, konkretni
 | Element | Kiedy | Zasady |
 |---|---|---|
 | `TopBar` | zawsze | znak, najwyżej trzy linki, z prawej kontakt lub język |
-| `LightHero`, `Beams` | pierwszy ekran | jeden na stronę, tytuł do trzech linii, opis do trzech linii |
+| `LightHero`, `Beams` | pierwszy ekran | jeden na początku strony, tytuł do trzech linii, opis do trzech linii. Światło wraca tylko w kartach projektów i w stopce |
 | `jb-square`, `jb-square--text` | domyślny przycisk | 44 px, przezroczysty z linią, niebieski po najechaniu |
 | `Button variant="primary"` | jedna najważniejsza akcja | najwyżej jeden widoczny naraz |
-| Pole główne (`InputGroup`) | wejście do narzędzia | 76 px, przycisk w środku pola, podpowiedź pod spodem |
+| Pole główne (`InputGroup`) | wejście do narzędzia | 76 px (w paczce jest 60 px, strony ustawiają większe), przycisk w środku pola, podpowiedź pod spodem |
 | `Tags` | fakty o projekcie | najwyżej jeden rząd na komputerze, nieklikalne |
 | Lista z liniami | narzędzia, kroki, zakres | nazwa, jedno zdanie, linia |
 | `LightFooter` | koniec strony | pytanie i jedno ogromne słowo-link |
@@ -263,7 +263,7 @@ Zdjęcia projektów pokazują prawdziwy ekran produktu na ciemnym stole, z przez
 
 Każdy interaktywny element ma stany: zwykły, najechanie, fokus, zajęty, nieaktywny i błąd. Widok ma też stan pusty i stan „nie udało się”.
 
-**Dostępność (WCAG 2.2 AA):** tekst co najmniej 4,5:1, liczone na najjaśniejszym miejscu światła. Fokus jest zawsze widoczny: niebieski na stronie, biały nad światłem. Cel dotyku ma 44 px. Komunikat błędu jest powiązany z polem. Zapisany wyjątek: spokojna ramka pola `#262626` ma mniej niż 3:1.
+**Dostępność (WCAG 2.2 AA):** tekst co najmniej 4,5:1, liczone na najjaśniejszym miejscu światła. Fokus jest zawsze widoczny: niebieski na stronie, biały nad światłem. Cel dotyku ma 44 px na telefonie, a nigdzie nie mniej niż 24 px. Komunikat błędu jest powiązany z polem. Zapisany wyjątek: spokojna ramka pola `#262626` ma mniej niż 3:1.
 
 ## Do's and Don'ts
 
