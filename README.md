@@ -2,6 +2,8 @@
 
 Wspólny system designu projektów jb4rt (strona główna, CMP checker, Toolbox): tokeny, style CSS i komponenty React. Wygląd pochodzi ze stron Toolbox i Blog w Figmie; kolory są dostosowane do WCAG 2.2 AA.
 
+Zasady projektowania i pisania, także dla narzędzi AI, są w [DESIGN.md](DESIGN.md).
+
 ## Instalacja
 
 Paczka nie jest w npm; instaluje się konkretną wersję prosto z GitHuba:
